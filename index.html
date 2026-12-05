@@ -1,0 +1,3063 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LUMEN: O Grande Desafio — Catequese 6.º Ano</title>
+<style>
+  :root {
+    --bg-deep: #0c1436;
+    --bg-mid: #132052;
+    --bg-light: #1b2f73;
+    --gold: #f5c542;
+    --gold-bright: #fde073;
+    --gold-dim: rgba(245, 197, 66, 0.24);
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-strong: rgba(255, 255, 255, 0.14);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text: #f8fafc;
+    --text-muted: #cbd5e1;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+
+    --team-0: #3b82f6;
+    --team-0-glow: rgba(59, 130, 246, 0.5);
+    --team-1: #f59e0b;
+    --team-1-glow: rgba(245, 158, 11, 0.5);
+    --team-2: #10b981;
+    --team-2-glow: rgba(16, 185, 129, 0.5);
+    --team-3: #ec4899;
+    --team-3-glow: rgba(236, 72, 153, 0.5);
+
+    --stained-grad: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24, #f472b6, #a78bfa, #38bdf8);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input, textarea, select {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 22% 18%, #263f94 0%, var(--bg-light) 32%, var(--bg-mid) 65%, var(--bg-deep) 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    touch-action: manipulation;
+  }
+
+  /* =========================================================
+     STAINED-GLASS & CATECHESIS ANIMATED BACKGROUND SCENE
+     ========================================================= */
+  .bg-scene {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.3;
+    animation: floatOrb 16s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 460px; height: 460px; background: #38bdf8; top: -140px; left: -120px; }
+  .orb-2 { width: 420px; height: 420px; background: #f5c542; bottom: -140px; right: -90px; animation-delay: -5s; opacity: 0.24; }
+  .orb-3 { width: 380px; height: 380px; background: #a78bfa; top: 38%; left: 58%; animation-delay: -10s; opacity: 0.22; }
+  .orb-4 { width: 300px; height: 300px; background: #34d399; bottom: 10%; left: 10%; animation-delay: -7s; opacity: 0.16; }
+
+  @keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(45px, -35px) scale(1.14); }
+  }
+
+  .rose-window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(85vw, 85vh);
+    height: min(85vw, 85vh);
+    transform: translate(-50%, -50%);
+    opacity: 0.13;
+    animation: spinSlow 90s linear infinite;
+  }
+  @keyframes spinSlow {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .float-motif {
+    position: absolute;
+    color: rgba(253, 224, 115, 0.22);
+    filter: drop-shadow(0 0 10px rgba(245, 197, 66, 0.25));
+    animation: motifDrift var(--dur, 12s) ease-in-out infinite alternate;
+  }
+  @keyframes motifDrift {
+    0% { transform: translateY(0px) rotate(var(--r0, -6deg)) scale(1); opacity: 0.18; }
+    50% { opacity: 0.34; }
+    100% { transform: translateY(-24px) rotate(var(--r1, 8deg)) scale(1.08); opacity: 0.22; }
+  }
+
+  .twinkle-star {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fde073;
+    box-shadow: 0 0 12px #fde073;
+    animation: twinkle var(--tdur, 3s) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.15; transform: scale(0.7); }
+    100% { opacity: 0.9; transform: scale(1.3); }
+  }
+
+  #app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* =========================================================
+     TOP BAR WITH STAINED-GLASS SHIMMER
+     ========================================================= */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    background: rgba(12, 20, 54, 0.84);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--glass-border);
+    min-height: 62px;
+    flex-shrink: 0;
+    z-index: 20;
+    position: relative;
+  }
+  .topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--stained-grad);
+    background-size: 200% 100%;
+    animation: shimmerStrip 8s linear infinite;
+  }
+  @keyframes shimmerStrip {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    font-size: 1rem;
+    color: var(--gold-bright);
+    white-space: nowrap;
+  }
+
+  .round-pill {
+    background: linear-gradient(135deg, rgba(245, 197, 66, 0.28), rgba(56, 189, 248, 0.18));
+    border: 1px solid rgba(253, 224, 115, 0.55);
+    color: var(--gold-bright);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .double-badge {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.65);
+    animation: pulseGlow 1.5s ease-in-out infinite;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .scoreboard-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+    overflow-x: auto;
+    padding: 2px 4px;
+  }
+
+  .team-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.09);
+    border: 2px solid var(--team-color, var(--glass-border));
+    box-shadow: 0 4px 0 rgba(0,0,0,0.35);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .team-pill:active { transform: translateY(2px) scale(0.97); }
+  .team-pill.active-buzz {
+    box-shadow: 0 0 22px var(--team-glow), 0 4px 0 rgba(0,0,0,0.35);
+    background: var(--glass-strong);
+    transform: scale(1.06);
+  }
+  .team-pill .t-name {
+    font-weight: 800;
+    font-size: 0.88rem;
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .team-pill .t-score {
+    font-weight: 900;
+    font-size: 1.08rem;
+    color: var(--gold-bright);
+    font-variant-numeric: tabular-nums;
+  }
+  .team-pill .t-streak {
+    font-size: 0.78rem;
+    background: rgba(245, 158, 11, 0.3);
+    color: #fde073;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-weight: 800;
+    animation: correctPop 0.4s ease-out;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 3px 0 rgba(0,0,0,0.35);
+    color: var(--text);
+    border-radius: 12px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .icon-btn:active { transform: translateY(2px) scale(0.95); box-shadow: 0 1px 0 rgba(0,0,0,0.35); }
+  .icon-btn.active { border-color: var(--gold); color: var(--gold-bright); background: var(--gold-dim); }
+
+  /* Mini Music Equalizer Bars */
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+  }
+  .eq-bars i {
+    display: block;
+    width: 3px;
+    background: var(--gold-bright);
+    border-radius: 2px;
+    height: 4px;
+  }
+  .music-on .eq-bars i:nth-child(1) { animation: eqBounce 0.6s ease-in-out infinite alternate; }
+  .music-on .eq-bars i:nth-child(2) { animation: eqBounce 0.45s ease-in-out infinite alternate 0.15s; }
+  .music-on .eq-bars i:nth-child(3) { animation: eqBounce 0.55s ease-in-out infinite alternate 0.3s; }
+  @keyframes eqBounce {
+    from { height: 4px; }
+    to { height: 14px; }
+  }
+
+  /* Main Stage */
+  .stage {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .card {
+    background: linear-gradient(155deg, rgba(30, 48, 108, 0.78), rgba(13, 22, 58, 0.88));
+    backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 26px;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.22);
+    padding: 22px;
+    width: 100%;
+    max-width: 980px;
+    position: relative;
+    overflow: hidden;
+    animation: popBounce 0.36s cubic-bezier(0.22, 1.25, 0.36, 1);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--stained-grad);
+    background-size: 200% 100%;
+    animation: shimmerStrip 8s linear infinite;
+  }
+
+  /* Expressive Mascot Lumi */
+  .lumi-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    animation: lumiBob 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 8px 18px rgba(245, 197, 66, 0.38));
+    flex-shrink: 0;
+  }
+  @keyframes lumiBob {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-7px) rotate(2deg); }
+  }
+
+  /* Hint banner for first tap music unlock */
+  .music-unlock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(245, 197, 66, 0.18);
+    border: 1px solid rgba(253, 224, 115, 0.6);
+    color: var(--gold-bright);
+    font-size: 0.85rem;
+    font-weight: 800;
+    animation: pulseGlow 1.8s ease-in-out infinite;
+    cursor: pointer;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 rgba(245, 197, 66, 0.2); }
+    50% { box-shadow: 0 0 18px rgba(245, 197, 66, 0.55); }
+  }
+
+  /* Typography & 3D Tactile Buttons */
+  h1, h2, h3 { margin: 0; }
+  .title-hero {
+    font-size: clamp(1.85rem, 4vw, 2.85rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #ffffff 10%, var(--gold-bright) 55%, #fb923c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    filter: drop-shadow(0 3px 10px rgba(0,0,0,0.3));
+  }
+  .subtitle {
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 1rem;
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+
+  .btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 18px;
+    min-height: 56px;
+    padding: 12px 24px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.1s, filter 0.15s, box-shadow 0.1s;
+    color: var(--text);
+    background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
+    box-shadow: 0 5px 0 rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(3px) scale(0.98);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.38);
+  }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #fde073 0%, #f5c542 60%, #d99b16 100%);
+    color: #1e1b4b;
+    border: 1px solid #fef08a;
+    box-shadow: 0 5px 0 #92600a, 0 10px 26px rgba(245, 197, 66, 0.35), inset 0 2px 0 rgba(255,255,255,0.65);
+  }
+  .btn-gold:active:not(:disabled) {
+    box-shadow: 0 2px 0 #92600a, 0 6px 14px rgba(245, 197, 66, 0.3);
+  }
+  .btn-success {
+    background: linear-gradient(180deg, #34d399 0%, #10b981 65%, #059669 100%);
+    color: #ffffff;
+    border: 1px solid #6ee7b7;
+    box-shadow: 0 5px 0 #065f46, 0 10px 24px rgba(16, 185, 129, 0.35), inset 0 2px 0 rgba(255,255,255,0.4);
+  }
+  .btn-success:active:not(:disabled) {
+    box-shadow: 0 2px 0 #065f46;
+  }
+  .btn-danger {
+    background: linear-gradient(180deg, #f87171 0%, #ef4444 65%, #dc2626 100%);
+    color: #ffffff;
+    border: 1px solid #fca5a5;
+    box-shadow: 0 5px 0 #7f1d1d, 0 10px 24px rgba(239, 68, 68, 0.35), inset 0 2px 0 rgba(255,255,255,0.35);
+  }
+  .btn-danger:active:not(:disabled) {
+    box-shadow: 0 2px 0 #7f1d1d;
+  }
+  .btn-sm {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    border-radius: 13px;
+  }
+
+  /* Setup Screen */
+  .setup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  @media (max-width: 820px) {
+    .setup-grid { grid-template-columns: 1fr; }
+  }
+
+  .setup-section {
+    background: rgba(8, 14, 42, 0.45);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 20px;
+    padding: 14px 16px;
+  }
+  .setup-section h3 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold-bright);
+    margin-bottom: 10px;
+  }
+
+  .seg-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    flex: 1;
+    min-width: 85px;
+    min-height: 48px;
+    border-radius: 14px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 3px 0 rgba(0,0,0,0.3);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    padding: 8px 10px;
+    transition: transform 0.1s;
+  }
+  .seg-btn:active { transform: translateY(2px); }
+  .seg-btn.selected {
+    background: linear-gradient(135deg, rgba(245, 197, 66, 0.3), rgba(245, 197, 66, 0.14));
+    border-color: var(--gold);
+    color: var(--gold-bright);
+  }
+
+  .teams-editor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .team-config-card {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid var(--team-color);
+    border-radius: 18px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .team-config-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .emblem-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(0,0,0,0.35);
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .field-input {
+    width: 100%;
+    background: rgba(0,0,0,0.38);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+    font-family: inherit;
+    outline: none;
+  }
+  .field-input:focus { border-color: var(--gold); }
+
+  .theme-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 40px;
+  }
+  .chip-toggle.on {
+    background: rgba(16, 185, 129, 0.24);
+    border-color: var(--success);
+    color: #a7f3d0;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .switch {
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.2);
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.2s;
+  }
+  .switch.on { background: var(--success); }
+  .switch.on::after { transform: translateX(22px); }
+
+  /* Gameplay Layout with Table Buzzers */
+  .play-arena {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 1200px;
+  }
+
+  .buzzer-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .buzzer-pad {
+    min-height: 96px;
+    border-radius: 22px;
+    border: 3px solid var(--team-color);
+    background: linear-gradient(160deg, rgba(255,255,255,0.18), rgba(10, 16, 44, 0.55));
+    box-shadow: 0 6px 0 rgba(0,0,0,0.45), 0 10px 25px rgba(0,0,0,0.35), inset 0 0 20px var(--team-glow), inset 0 2px 0 rgba(255,255,255,0.35);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .buzzer-pad:active:not(:disabled) {
+    transform: translateY(4px) scale(0.96);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.45), 0 0 36px var(--team-glow);
+  }
+  .buzzer-pad.rotated {
+    transform: rotate(180deg);
+  }
+  .buzzer-pad.rotated:active:not(:disabled) {
+    transform: rotate(180deg) translateY(4px) scale(0.96);
+  }
+  .buzzer-pad.locked {
+    opacity: 0.28;
+    filter: grayscale(0.7);
+    cursor: not-allowed;
+  }
+  .buzzer-pad.winner {
+    box-shadow: 0 0 42px var(--team-glow), 0 6px 0 rgba(0,0,0,0.45), inset 0 0 26px var(--team-glow);
+    background: linear-gradient(145deg, var(--team-glow), rgba(10, 16, 44, 0.5));
+    animation: correctPop 0.35s ease-out;
+  }
+  .buzzer-team-title {
+    font-size: 1.08rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .buzzer-rep {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--gold-bright);
+    background: rgba(0,0,0,0.42);
+    padding: 3px 11px;
+    border-radius: 999px;
+  }
+
+  .center-board {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .question-box {
+    width: 100%;
+    background: linear-gradient(155deg, rgba(30, 48, 108, 0.8), rgba(13, 22, 58, 0.88));
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 26px;
+    padding: 18px 22px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    position: relative;
+    overflow: hidden;
+    animation: slideUpFade 0.28s ease-out;
+  }
+  .question-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--stained-grad);
+    background-size: 200% 100%;
+    animation: shimmerStrip 8s linear infinite;
+  }
+
+  .q-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .q-theme-badge {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--theme-bg, rgba(56, 189, 248, 0.24));
+    border: 1px solid var(--theme-border, rgba(56, 189, 248, 0.55));
+    color: #f8fafc;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .live-points-badge {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--gold-bright);
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .timer-bar-wrap {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+  }
+  .timer-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #34d399, #fde073, #f87171);
+    transition: width 0.2s linear;
+    border-radius: 999px;
+  }
+
+  .q-text {
+    font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.32;
+    text-align: center;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+
+  .opt-btn {
+    min-height: 62px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+    border: 2px solid var(--glass-border);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.22);
+    color: var(--text);
+    padding: 10px 14px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s, border-color 0.15s;
+  }
+  .opt-btn:active:not(:disabled) { transform: translateY(3px) scale(0.98); box-shadow: 0 1px 0 rgba(0,0,0,0.35); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.eliminated { opacity: 0.2; pointer-events: none; text-decoration: line-through; }
+  .opt-btn.correct {
+    background: rgba(16, 185, 129, 0.34);
+    border-color: #34d399;
+    color: #ecfdf5;
+    animation: correctPop 0.4s ease-out;
+  }
+  .opt-btn.wrong {
+    background: rgba(239, 68, 68, 0.34);
+    border-color: #f87171;
+    color: #fef2f2;
+    animation: shakeX 0.38s ease-in-out;
+  }
+
+  .opt-letter {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+  .opt-c0 { background: linear-gradient(180deg, #60a5fa, #2563eb); }
+  .opt-c1 { background: linear-gradient(180deg, #fbbf24, #d97706); color: #1e1b4b; }
+  .opt-c2 { background: linear-gradient(180deg, #34d399, #059669); }
+  .opt-c3 { background: linear-gradient(180deg, #c084fc, #9333ea); }
+
+  /* Trunfo Bar */
+  .trunfo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .trunfo-btn {
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: 13px;
+    border: 1px solid rgba(245, 197, 66, 0.55);
+    background: rgba(245, 197, 66, 0.16);
+    box-shadow: 0 3px 0 rgba(0,0,0,0.3);
+    color: var(--gold-bright);
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s;
+  }
+  .trunfo-btn:active:not(:disabled) { transform: translateY(2px); }
+  .trunfo-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .trunfo-btn.active-now {
+    background: var(--gold);
+    color: #111827;
+    box-shadow: 0 0 18px rgba(245, 197, 66, 0.6);
+  }
+
+  /* À Mesa Callout */
+  .mesa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .mesa-card {
+    background: rgba(10, 16, 44, 0.45);
+    border: 2.5px solid var(--team-color);
+    border-radius: 22px;
+    padding: 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35), 0 0 18px var(--team-glow);
+    animation: popBounce 0.4s cubic-bezier(0.22, 1.25, 0.36, 1) backwards;
+    animation-delay: calc(var(--stagger, 0) * 80ms);
+  }
+  .mesa-player {
+    font-size: 1.38rem;
+    font-weight: 900;
+    color: var(--gold-bright);
+  }
+
+  /* Between-Questions Ranking Leaderboard */
+  .ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0 20px;
+  }
+  .ranking-row {
+    background: rgba(10, 16, 44, 0.55);
+    border: 2px solid var(--team-color);
+    border-radius: 20px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.3), inset 0 0 16px var(--team-glow);
+    animation: slideUpFade 0.38s cubic-bezier(0.22, 1.25, 0.36, 1) backwards;
+    animation-delay: calc(var(--stagger, 0) * 90ms);
+  }
+  .ranking-row.is-leader {
+    background: linear-gradient(135deg, rgba(245, 197, 66, 0.18), rgba(10, 16, 44, 0.65));
+    box-shadow: 0 0 28px rgba(245, 197, 66, 0.25), inset 0 0 16px var(--team-glow);
+  }
+  .rank-medal {
+    font-size: 2rem;
+    min-width: 44px;
+    text-align: center;
+  }
+  .rank-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .rank-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .rank-name {
+    font-size: 1.15rem;
+    font-weight: 900;
+  }
+  .rank-delta {
+    background: rgba(16, 185, 129, 0.28);
+    border: 1px solid #34d399;
+    color: #a7f3d0;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 900;
+    animation: correctPop 0.5s ease-out;
+  }
+  .rank-bar-wrap {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    overflow: hidden;
+  }
+  .rank-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--team-color), #fde073);
+    transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rank-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .rank-score {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--gold-bright);
+    font-variant-numeric: tabular-nums;
+  }
+  .rank-trunfos {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+    margin-top: 3px;
+    font-size: 0.8rem;
+  }
+  .trunfo-dot {
+    padding: 1px 5px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.12);
+    opacity: 0.9;
+  }
+  .trunfo-dot.spent { opacity: 0.22; filter: grayscale(1); }
+
+  /* Sabias que banner */
+  .fact-box {
+    background: rgba(16, 185, 129, 0.18);
+    border: 1.5px solid rgba(52, 211, 153, 0.55);
+    border-radius: 18px;
+    padding: 12px 16px;
+    font-size: 0.96rem;
+    line-height: 1.4;
+    animation: slideUpFade 0.25s ease-out;
+  }
+  .fact-box strong { color: #6ee7b7; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 10, 28, 0.82);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-card {
+    background: linear-gradient(160deg, #172554, #0f1733);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 26px;
+    padding: 22px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+    animation: popBounce 0.28s ease-out;
+  }
+
+  /* Podium */
+  .podium-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+    margin: 22px 0;
+    flex-wrap: wrap;
+  }
+  .podium-col {
+    flex: 1;
+    min-width: 150px;
+    max-width: 210px;
+    border-radius: 22px 22px 14px 14px;
+    padding: 16px 12px;
+    text-align: center;
+    border: 2.5px solid var(--team-color);
+    background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(0,0,0,0.38));
+    animation: podiumRise 0.55s cubic-bezier(0.22, 1.25, 0.36, 1) backwards;
+    animation-delay: calc(var(--stagger, 0) * 140ms);
+  }
+  .podium-1 { min-height: 220px; border-color: var(--gold); box-shadow: 0 0 40px rgba(245,197,66,0.45); }
+  .podium-2 { min-height: 170px; }
+  .podium-3 { min-height: 140px; }
+  .podium-4 { min-height: 120px; }
+
+  @keyframes podiumRise {
+    from { opacity: 0; transform: translateY(45px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Floating score popups */
+  .float-score-pop {
+    position: fixed;
+    left: 50%;
+    top: 44%;
+    transform: translate(-50%, -50%);
+    z-index: 110;
+    pointer-events: none;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.75);
+    animation: floatScoreUp 1.35s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    white-space: nowrap;
+  }
+  @keyframes floatScoreUp {
+    0% { opacity: 0; transform: translate(-50%, -20%) scale(0.6); }
+    20% { opacity: 1; transform: translate(-50%, -55%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -140%) scale(1); }
+  }
+
+  /* Shared Animations */
+  @keyframes popBounce {
+    0% { opacity: 0; transform: scale(0.92); }
+    70% { opacity: 1; transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes correctPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="bg-scene">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+
+  <!-- Luminous Stained-Glass Rose Window (Rosácea) -->
+  <svg class="rose-window" viewBox="0 0 400 400" fill="none">
+    <circle cx="200" cy="200" r="190" stroke="#fde073" stroke-width="3" stroke-dasharray="10 6"/>
+    <circle cx="200" cy="200" r="150" stroke="#38bdf8" stroke-width="2.5"/>
+    <circle cx="200" cy="200" r="105" stroke="#34d399" stroke-width="2.5"/>
+    <circle cx="200" cy="200" r="55" stroke="#f472b6" stroke-width="3"/>
+    <g stroke="#fde073" stroke-width="2">
+      <line x1="200" y1="10" x2="200" y2="390"/>
+      <line x1="10" y1="200" x2="390" y2="200"/>
+      <line x1="65" y1="65" x2="335" y2="335"/>
+      <line x1="335" y1="65" x2="65" y2="335"/>
+    </g>
+    <g stroke="#a78bfa" stroke-width="2">
+      <circle cx="200" cy="70" r="26"/><circle cx="200" cy="330" r="26"/>
+      <circle cx="70" cy="200" r="26"/><circle cx="330" cy="200" r="26"/>
+      <circle cx="108" cy="108" r="22"/><circle cx="292" cy="108" r="22"/>
+      <circle cx="108" cy="292" r="22"/><circle cx="292" cy="292" r="22"/>
+    </g>
+  </svg>
+
+  <!-- Floating Catechesis Motifs -->
+  <svg class="float-motif" style="top:8%; left:6%; --dur:11s; --r0:-8deg; --r1:10deg" width="46" height="46" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 1l2.4 7.6L22 11l-7.6 2.4L12 21l-2.4-7.6L2 11l7.6-2.4L12 1z"/>
+  </svg>
+  <svg class="float-motif" style="top:14%; right:8%; --dur:13s; --r0:6deg; --r1:-8deg; color:rgba(56,189,248,0.28)" width="54" height="54" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M21 5c-2.5 0-4.5 1.2-6 3-1.5-2-4-3-7-3 1 2.2 1.2 4.3.2 6.2C6 12.2 4 13.5 2 14c2.3 1.4 5 1.8 7.5 1.2-.8 1.5-2 2.8-3.5 3.8 3-.2 5.8-1.4 7.8-3.5 2-.2 3.8-1.2 5-2.8l2.2-.7-1.8-1.5c.4-1.8.8-3.7 1.8-5.5z"/>
+  </svg>
+  <svg class="float-motif" style="bottom:14%; left:5%; --dur:14s; --r0:-5deg; --r1:7deg; color:rgba(52,211,153,0.28)" width="58" height="58" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+    <path d="M4 6c10 12 24 14 38 8-14-6-28-4-38 8"/>
+    <circle cx="32" cy="14" r="1.8" fill="currentColor"/>
+  </svg>
+  <svg class="float-motif" style="bottom:12%; right:6%; --dur:12s; --r0:5deg; --r1:-6deg; color:rgba(244,114,182,0.26)" width="50" height="50" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 5C9.5 3.6 6.5 3 3 3v14c3.5 0 6.5.6 9 2 2.5-1.4 5.5-2 9-2V3c-3.5 0-6.5.6-9 2zm0 11.7c-2-.9-4.3-1.5-7-1.6V5.1c2.7.1 5 .7 7 1.7v9.9z"/>
+  </svg>
+  <svg class="float-motif" style="top:48%; left:3%; --dur:10s; --r0:-4deg; --r1:5deg" width="42" height="42" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2c1.2 1.8 2 3.1 2 4.3a2 2 0 11-4 0c0-1.2.8-2.5 2-4.3zM9 10h6v11H9V10zm-2 11h10v1.5H7V21z"/>
+  </svg>
+  <svg class="float-motif" style="top:52%; right:3%; --dur:15s; --r0:4deg; --r1:-5deg; color:rgba(167,139,250,0.28)" width="44" height="44" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6V2z"/>
+  </svg>
+  <svg class="float-motif" style="top:24%; left:18%; --dur:16s; --r0:-6deg; --r1:6deg; color:rgba(56,189,248,0.22)" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 3v11h6l-6-11zm-1 2L6 14h5V5zM3 16h18l-2 4H5l-2-4z"/>
+  </svg>
+  <svg class="float-motif" style="bottom:28%; right:18%; --dur:13s; --r0:8deg; --r1:-7deg; color:rgba(52,211,153,0.24)" width="44" height="44" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+  </svg>
+  <svg class="float-motif" style="top:18%; left:42%; --dur:11s; --r0:-8deg; --r1:8deg; color:rgba(253,224,115,0.22)" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/>
+  </svg>
+  <svg class="float-motif" style="bottom:20%; left:36%; --dur:12s; --r0:6deg; --r1:-6deg; color:rgba(244,114,182,0.22)" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+  </svg>
+
+  <div class="twinkle-star" style="top:10%; left:26%; --tdur:2.4s"></div>
+  <div class="twinkle-star" style="top:28%; right:22%; --tdur:3.1s"></div>
+  <div class="twinkle-star" style="bottom:22%; left:20%; --tdur:2.8s"></div>
+  <div class="twinkle-star" style="top:72%; right:28%; --tdur:3.5s"></div>
+  <div class="twinkle-star" style="top:8%; right:38%; --tdur:2.2s"></div>
+</div>
+
+<canvas id="confetti-canvas" class="hidden"></canvas>
+
+<div id="app">
+  <!-- TOP BAR (hidden on setup) -->
+  <header id="topbar" class="topbar hidden">
+    <div class="brand-mini">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L14.8 8.5L21.5 9.2L16.4 13.8L17.9 20.5L12 17L6.1 20.5L7.6 13.8L2.5 9.2L9.2 8.5L12 2Z" fill="#fde073"/>
+      </svg>
+      <span>LUMEN</span>
+      <span id="round-pill" class="round-pill">Ronda 1</span>
+      <span id="double-pill" class="double-badge hidden">⚡ 2x</span>
+    </div>
+
+    <div id="scoreboard-strip" class="scoreboard-strip"></div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-music" title="Música de Fundo">
+        <span>🎵</span><span class="eq-bars"><i></i><i></i><i></i></span>
+      </button>
+      <button class="icon-btn" id="btn-pause" title="Pausar">⏸️</button>
+      <button class="icon-btn" id="btn-add-q" title="Adicionar +2 perguntas">+2</button>
+      <button class="icon-btn" id="btn-skip-round" title="Avançar Ronda">⏭️</button>
+      <button class="icon-btn" id="btn-mute" title="Efeitos Sonoros">🔊</button>
+      <button class="icon-btn" id="btn-fs" title="Ecrã Cheio">⛶</button>
+      <button class="icon-btn" id="btn-editor" title="Gerir Perguntas">📝</button>
+    </div>
+  </header>
+
+  <!-- MAIN STAGE -->
+  <main id="stage" class="stage"></main>
+</div>
+
+<!-- MODAL CONTAINER -->
+<div id="modal-root" class="modal-backdrop hidden"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     1. SVG EMBLEMS, ROUND BADGES & MASCOT LUMI
+     ========================================================= */
+  const TEAM_COLORS = [
+    { hex: '#3b82f6', glow: 'rgba(59, 130, 246, 0.5)', label: 'Azul Safira' },
+    { hex: '#f59e0b', glow: 'rgba(245, 158, 11, 0.5)', label: 'Dourado Solar' },
+    { hex: '#10b981', glow: 'rgba(16, 185, 129, 0.5)', label: 'Esmeralda' },
+    { hex: '#ec4899', glow: 'rgba(236, 72, 153, 0.5)', label: 'Rubi' }
+  ];
+
+  const EMBLEMS = [
+    { id: 'farol', name: 'Farol', svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2l3 4h-6l3-4zm-2 5h4l1 13H9l1-13zm-5 3l3 1v2l-3 1v-4zm14 0v4l-3-1v-2l3-1zM6 21h12v2H6v-2z"/></svg>' },
+    { id: 'estrela', name: 'Estrela', svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>' },
+    { id: 'barco', name: 'Barco', svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 3v11h6l-6-11zm-1 2L6 14h5V5zM3 16h18l-2 4H5l-2-4z"/></svg>' },
+    { id: 'escudo', name: 'Escudo', svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2L4 5v6c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V5l-8-3z"/></svg>' },
+    { id: 'chama', name: 'Chama', svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 017 12.5C7 9 9.5 6.5 12 2zm0 16a2.5 2.5 0 002.5-2.5c0-1.5-1.5-2.5-2.5-4-1 1.5-2.5 2.5-2.5 4A2.5 2.5 0 0012 18z"/></svg>' },
+    { id: 'coroa', name: 'Coroa', svg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 18h18v2H3v-2zm0-2L5 7l4.5 4L12 5l2.5 6L19 7l2 9H3z"/></svg>' }
+  ];
+
+  const ROUND_THEME_STYLES = {
+    oracoes: { bg: 'rgba(244, 114, 182, 0.25)', border: 'rgba(244, 114, 182, 0.6)' },
+    jesus: { bg: 'rgba(245, 197, 66, 0.24)', border: 'rgba(253, 224, 115, 0.6)' },
+    sacramentos: { bg: 'rgba(56, 189, 248, 0.25)', border: 'rgba(56, 189, 248, 0.6)' },
+    doutrina: { bg: 'rgba(167, 139, 250, 0.26)', border: 'rgba(167, 139, 250, 0.62)' },
+    igreja: { bg: 'rgba(52, 211, 153, 0.24)', border: 'rgba(52, 211, 153, 0.6)' }
+  };
+
+  function roundBadgeSvg(themeId) {
+    const svgs = {
+      oracoes: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#f9a8d4"><path d="M12 2c1.5 2.5 2 4.5 2 6.5 0 1.4-.9 2.5-2 2.5s-2-1.1-2-2.5c0-2 .5-4 2-6.5zm-5 9l4 2.5V22H9v-6.5L5 13v-2zm10 0v2l-4 2.5V22h-2v-8.5l4-2.5z"/></svg>',
+      jesus: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#fde073"><path d="M12 1l2.8 6.5L22 8.4l-5.2 4.7 1.4 6.9L12 16.5 5.8 20l1.4-6.9L2 8.4l7.2-.9L12 1z"/></svg>',
+      sacramentos: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#38bdf8"><path d="M12 2.5C9 7 6 10.6 6 14a6 6 0 0012 0c0-3.4-3-7-6-11.5zm-2 12.2a2.5 2.5 0 002.5 2.5"/></svg>',
+      doutrina: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#c4b5fd"><path d="M12 5C9.5 3.6 6.5 3 3 3v14c3.5 0 6.5.6 9 2 2.5-1.4 5.5-2 9-2V3c-3.5 0-6.5.6-9 2zm0 11.7c-2-.9-4.3-1.5-7-1.6V5.1c2.7.1 5 .7 7 1.7v9.9z"/></svg>',
+      igreja: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#6ee7b7"><path d="M11 2h2v3h2v2h-2v2.2l5 3.3V21h-4v-5h-4v5H6v-8.5l5-3.3V7H9V5h2V2z"/></svg>'
+    };
+    return svgs[themeId] || svgs.oracoes;
+  }
+
+  function lumiMascotSvg(mood = 'happy', size = 76) {
+    const eyes = mood === 'excited' || mood === 'celebrate'
+      ? '<path d="M37 46 Q41 41 45 46" stroke="#1e1b4b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 46 Q59 41 63 46" stroke="#1e1b4b" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      : mood === 'thinking'
+      ? '<circle cx="41" cy="45" r="3.4" fill="#1e1b4b"/><circle cx="59" cy="43" r="3.4" fill="#1e1b4b"/><circle cx="42" cy="44" r="1" fill="#fff"/><circle cx="60" cy="42" r="1" fill="#fff"/>'
+      : '<circle cx="41" cy="45" r="3.6" fill="#1e1b4b"/><circle cx="59" cy="45" r="3.6" fill="#1e1b4b"/><circle cx="42.2" cy="43.8" r="1.2" fill="#fff"/><circle cx="60.2" cy="43.8" r="1.2" fill="#fff"/>';
+
+    const mouth = mood === 'thinking'
+      ? '<path d="M46 57 Q50 55 55 57" stroke="#1e1b4b" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+      : mood === 'excited' || mood === 'celebrate'
+      ? '<path d="M42 54 Q50 64 58 54 Z" fill="#dc2626" stroke="#1e1b4b" stroke-width="2"/>'
+      : '<path d="M43 54 Q50 61 57 54" stroke="#1e1b4b" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+
+    const crown = mood === 'celebrate'
+      ? '<path d="M35 20 L38 8 L45 15 L50 5 L55 15 L62 8 L65 20 Z" fill="#fde073" stroke="#d97706" stroke-width="2"/>'
+      : '<ellipse cx="50" cy="14" rx="16" ry="4" fill="none" stroke="#fde073" stroke-width="2.5" opacity="0.85"/>';
+
+    return `
+      <span class="lumi-wrap" style="width:${size}px; height:${size}px">
+        <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+          <defs>
+            <radialGradient id="lumiGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="65%" stop-color="#f5c542"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </radialGradient>
+          </defs>
+          ${crown}
+          <path d="M18 46 Q8 36 16 28 Q26 32 28 42 Z" fill="#bae6fd" opacity="0.85"/>
+          <path d="M82 46 Q92 36 84 28 Q74 32 72 42 Z" fill="#bae6fd" opacity="0.85"/>
+          <path d="M50 18 L58 34 L76 36 L63 48 L67 66 L50 58 L33 66 L37 48 L24 36 L42 34 Z" fill="url(#lumiGrad)" stroke="#fef9c3" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="50" cy="49" r="19" fill="url(#lumiGrad)"/>
+          <circle cx="35" cy="51" r="3.6" fill="#fb7185" opacity="0.55"/>
+          <circle cx="65" cy="51" r="3.6" fill="#fb7185" opacity="0.55"/>
+          ${eyes}
+          ${mouth}
+        </svg>
+      </span>
+    `;
+  }
+
+  /* =========================================================
+     2. WEB AUDIO API SOUND & BACKGROUND MUSIC ENGINE (100% Offline)
+     ========================================================= */
+  const AudioEngine = (() => {
+    let ctx = null;
+    let sfxMaster = null;
+    let musicMaster = null;
+    let musicFilter = null;
+
+    function ensure() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        sfxMaster = ctx.createGain();
+        sfxMaster.gain.value = 0.85;
+        sfxMaster.connect(ctx.destination);
+
+        musicFilter = ctx.createBiquadFilter();
+        musicFilter.type = 'lowpass';
+        musicFilter.frequency.value = 2200;
+
+        musicMaster = ctx.createGain();
+        musicMaster.gain.value = 0.11;
+        musicFilter.connect(musicMaster);
+        musicMaster.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    }
+
+    return {
+      ensure,
+      getCtx: () => ctx,
+      getSfxOut: () => { ensure(); return sfxMaster; },
+      getMusicOut: () => { ensure(); return musicFilter; },
+      setMusicGain: (val, ramp = 0.25) => {
+        if (!ctx || !musicMaster) return;
+        const t = ctx.currentTime;
+        musicMaster.gain.cancelScheduledValues(t);
+        musicMaster.gain.setTargetAtTime(val, t, ramp / 3);
+      },
+      suspendIfHidden: (hidden) => {
+        if (!ctx) return;
+        if (hidden && ctx.state === 'running') ctx.suspend().catch(() => {});
+        else if (!hidden && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      }
+    };
+  })();
+
+  const Sound = (() => {
+    let muted = false;
+
+    function tone(freq, dur, type = 'sine', vol = 0.2, delay = 0) {
+      if (muted) return;
+      const c = AudioEngine.ensure();
+      const out = AudioEngine.getSfxOut();
+      if (!c || !out) return;
+      const now = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(out);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    return {
+      isMuted: () => muted,
+      setMuted: (m) => { muted = m; },
+      buzz: () => { tone(520, 0.12, 'triangle', 0.28); tone(780, 0.18, 'triangle', 0.22, 0.05); },
+      tick: (urgent = false) => tone(urgent ? 980 : 660, 0.05, 'sine', urgent ? 0.16 : 0.08),
+      clue: () => { tone(523.25, 0.14, 'sine', 0.18); tone(659.25, 0.18, 'sine', 0.18, 0.08); },
+      correct: () => {
+        Music.duckBriefly(900);
+        tone(523.25, 0.14, 'triangle', 0.22, 0);
+        tone(659.25, 0.14, 'triangle', 0.22, 0.09);
+        tone(783.99, 0.28, 'triangle', 0.25, 0.18);
+      },
+      wrong: () => {
+        Music.duckBriefly(700);
+        tone(220, 0.18, 'sawtooth', 0.15, 0);
+        tone(175, 0.28, 'sawtooth', 0.17, 0.14);
+      },
+      fanfare: () => {
+        Music.duckBriefly(1200);
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.25, 'triangle', 0.22, i * 0.11));
+        tone(1046.5, 0.55, 'triangle', 0.26, 0.45);
+      }
+    };
+  })();
+
+  const Music = (() => {
+    let enabled = true;
+    let unlocked = false;
+    let currentMood = 'menu';
+    let stepIdx = 0;
+    let seqTimer = null;
+    let duckedUntil = 0;
+
+    const N = {
+      C3:130.81, D3:146.83, E3:164.81, F3:174.61, G3:196.00, A3:220.00, B3:246.94,
+      C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
+      C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00
+    };
+
+    const TRACKS = {
+      menu: {
+        stepMs: 288,
+        melody: [N.E5, 0, N.G5, N.E5, N.C5, 0, N.D5, N.E5, N.F5, 0, N.E5, N.D5, N.C5, 0, N.G4, 0,
+                 N.E5, 0, N.G5, N.A5, N.G5, 0, N.E5, N.C5, N.D5, N.E5, N.D5, N.B4, N.C5, 0, 0, 0],
+        bass:   [N.C3, 0, N.G3, 0, N.A3, 0, N.E3, 0, N.F3, 0, N.C3, 0, N.G3, 0, N.G3, 0,
+                 N.C3, 0, N.G3, 0, N.A3, 0, N.E3, 0, N.F3, 0, N.G3, 0, N.C3, 0, N.G3, 0],
+        pad:    [[N.C4, N.E4, N.G4], null, null, null, [N.A3, N.C4, N.E4], null, null, null,
+                 [N.F3, N.A3, N.C4], null, null, null, [N.G3, N.B3, N.D4], null, null, null]
+      },
+      quiz: {
+        stepMs: 254,
+        melody: [N.C5, 0, N.E5, N.G5, 0, N.E5, N.D5, N.C5, N.D5, 0, N.F5, N.E5, 0, N.D5, N.B4, 0,
+                 N.C5, 0, N.E5, N.G5, N.A5, 0, N.G5, N.E5, N.F5, N.E5, N.D5, 0, N.C5, 0, 0, 0],
+        bass:   [N.C3, N.C3, 0, N.G3, N.A3, 0, N.E3, 0, N.F3, 0, N.C3, 0, N.G3, 0, N.B3, 0,
+                 N.C3, 0, N.G3, 0, N.F3, 0, N.C3, 0, N.G3, 0, N.G3, 0, N.C3, 0, N.G3, 0],
+        pad:    [[N.C4, N.E4, N.G4], null, null, null, [N.F3, N.A3, N.C4], null, null, null,
+                 [N.A3, N.C4, N.E4], null, null, null, [N.G3, N.B3, N.D4], null, null, null]
+      },
+      action: {
+        stepMs: 224,
+        melody: [N.G5, N.E5, N.G5, 0, N.A5, N.G5, N.E5, N.C5, N.D5, N.F5, N.E5, N.D5, N.C5, N.D5, N.E5, 0,
+                 N.G5, N.E5, N.G5, N.A5, N.G5, N.E5, N.C5, N.D5, N.E5, N.D5, N.C5, N.B4, N.C5, 0, N.G4, 0],
+        bass:   [N.C3, 0, N.C3, N.G3, N.A3, 0, N.A3, N.E3, N.F3, 0, N.F3, N.C3, N.G3, 0, N.G3, 0,
+                 N.C3, 0, N.G3, 0, N.A3, 0, N.E3, 0, N.F3, 0, N.G3, 0, N.C3, 0, N.G3, 0],
+        pad:    [[N.C4, N.E4, N.G4], null, null, null, [N.A3, N.C4, N.E4], null, null, null]
+      },
+      victory: {
+        stepMs: 258,
+        melody: [N.C5, N.E5, N.G5, 0, N.C5, N.E5, N.G5, N.A5, N.G5, 0, N.F5, N.E5, N.D5, 0, N.G5, 0,
+                 N.E5, N.G5, N.A5, 0, N.G5, N.E5, N.D5, N.C5, N.D5, N.E5, N.G5, 0, N.C5, 0, 0, 0],
+        bass:   [N.C3, 0, N.G3, 0, N.C3, 0, N.G3, 0, N.F3, 0, N.C3, 0, N.G3, 0, N.G3, 0,
+                 N.A3, 0, N.E3, 0, N.F3, 0, N.C3, 0, N.G3, 0, N.G3, 0, N.C3, 0, N.G3, 0],
+        pad:    [[N.C4, N.E4, N.G4], null, null, null, [N.F3, N.A3, N.C4], null, null, null,
+                 [N.A3, N.C4, N.E4], null, null, null, [N.G3, N.B3, N.D4], null, null, null]
+      }
+    };
+
+    function playPluck(freq, dur, vol = 0.36) {
+      const c = AudioEngine.getCtx();
+      const out = AudioEngine.getMusicOut();
+      if (!c || !out || !freq) return;
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(out);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function playBass(freq, dur) {
+      const c = AudioEngine.getCtx();
+      const out = AudioEngine.getMusicOut();
+      if (!c || !out || !freq) return;
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.42, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(out);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function playPad(freqs, dur) {
+      const c = AudioEngine.getCtx();
+      const out = AudioEngine.getMusicOut();
+      if (!c || !out || !freqs) return;
+      const now = c.currentTime;
+      freqs.forEach(f => {
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.09, now + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(out);
+        osc.start(now);
+        osc.stop(now + dur + 0.04);
+      });
+    }
+
+    function updateVolume() {
+      if (!enabled || state.paused || document.visibilityState === 'hidden') {
+        AudioEngine.setMusicGain(0.0001, 0.15);
+        return;
+      }
+      const now = Date.now();
+      const isBuzzed = state.roundState && (state.roundState.buzzedTeam !== null && state.roundState.buzzedTeam !== undefined || state.roundState.helpCountdown > 0);
+      if (now < duckedUntil || isBuzzed) {
+        AudioEngine.setMusicGain(0.05, 0.12);
+      } else {
+        AudioEngine.setMusicGain(0.11, 0.25);
+      }
+    }
+
+    function tickStep() {
+      if (!enabled || !unlocked || state.paused || document.visibilityState === 'hidden') return;
+      const c = AudioEngine.getCtx();
+      if (!c || c.state !== 'running') return;
+      updateVolume();
+      const tr = TRACKS[currentMood] || TRACKS.menu;
+      const mNote = tr.melody[stepIdx % tr.melody.length];
+      const bNote = tr.bass[stepIdx % tr.bass.length];
+      const pChord = tr.pad[stepIdx % tr.pad.length];
+      if (mNote) playPluck(mNote, (tr.stepMs / 1000) * 0.95);
+      if (bNote) playBass(bNote, (tr.stepMs / 1000) * 1.1);
+      if (pChord) playPad(pChord, (tr.stepMs / 1000) * 3.8);
+      stepIdx = (stepIdx + 1) % 32;
+    }
+
+    function startLoop() {
+      if (seqTimer) clearInterval(seqTimer);
+      const tr = TRACKS[currentMood] || TRACKS.menu;
+      seqTimer = setInterval(tickStep, tr.stepMs);
+    }
+
+    return {
+      isEnabled: () => enabled,
+      isUnlocked: () => unlocked,
+      unlock: () => {
+        AudioEngine.ensure();
+        if (!unlocked) {
+          unlocked = true;
+          startLoop();
+          const pill = document.getElementById('music-unlock-hint');
+          if (pill) pill.classList.add('hidden');
+        }
+        updateVolume();
+      },
+      setEnabled: (on) => {
+        enabled = on;
+        if (on) {
+          AudioEngine.ensure();
+          unlocked = true;
+          if (!seqTimer) startLoop();
+        }
+        updateVolume();
+      },
+      setMood: (mood) => {
+        if (currentMood === mood && seqTimer) { updateVolume(); return; }
+        currentMood = mood;
+        stepIdx = 0;
+        if (unlocked) startLoop();
+        updateVolume();
+      },
+      duckBriefly: (ms = 800) => {
+        duckedUntil = Date.now() + ms;
+        updateVolume();
+        setTimeout(updateVolume, ms + 40);
+      },
+      refreshVolume: updateVolume
+    };
+  })();
+
+  function handleFirstGesture() {
+    Music.unlock();
+    document.removeEventListener('pointerdown', handleFirstGesture);
+    document.removeEventListener('touchstart', handleFirstGesture);
+    document.removeEventListener('click', handleFirstGesture);
+  }
+  document.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+  document.addEventListener('touchstart', handleFirstGesture, { passive: true });
+  document.addEventListener('click', handleFirstGesture, { passive: true });
+
+  /* =========================================================
+     3. 5 THEMATIC MULTIPLE-CHOICE ROUNDS (8 CORE + 2 BONUS EACH)
+     ========================================================= */
+  const THEMATIC_ROUNDS = [
+    {
+      id: 'oracoes',
+      title: 'Orações da Vida Cristã',
+      shortTitle: 'Orações',
+      questions: [
+        { q: 'Como continua a oração da Consagração a Nossa Senhora: «Ó minha Senhora, ó minha Mãe! Eu me ofereço...»?', opts: ['para sempre a vós', 'todo a vós', 'neste momento a vós', 'com alegria a vós'], ans: 1, fact: 'Na Consagração a Nossa Senhora oferecemo-nos "todo a vós" em sinal de total confiança.' },
+        { q: 'Na Consagração a Nossa Senhora, o que consagramos a Maria além dos olhos, ouvidos, boca e coração?', opts: ['As nossas mãos', 'A nossa casa', 'Inteiramente todo o nosso ser', 'Os nossos amigos'], ans: 2, fact: 'Dizemos: "consagro-vos neste dia os meus olhos, os meus ouvidos, a minha boca, o meu coração e inteiramente todo o meu ser".' },
+        { q: 'Como começa a oração da Salvé Rainha?', opts: ['Salvé Maria, cheia de graça', 'Salvé, Rainha, Mãe de misericórdia', 'Santa Maria, Rainha do Céu', 'Bendita sois vós, Rainha da Paz'], ans: 1, fact: 'A Salvé Rainha é uma oração muito antiga que costumamos rezar no final do Terço.' },
+        { q: 'Na Salvé Rainha, chamamos a Nossa Senhora «vida, doçura e...»:', opts: ['alegria nossa', 'luz nossa', 'esperança nossa', 'mãe nossa'], ans: 2, fact: '"Salvé, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salvé!"' },
+        { q: 'No Pai Nosso, o que pedimos a Deus depois de «perdoai-nos as nossas ofensas»?', opts: ['porque somos bons', 'assim como nós perdoamos a quem nos tem ofendido', 'todos os dias da semana', 'para termos sempre paz'], ans: 1, fact: 'Jesus ensinou que, para recebermos o perdão de Deus, também precisamos de saber perdoar aos outros.' },
+        { q: 'Na Avé Maria, que palavras dizemos sobre Jesus: «e bendito é o fruto do vosso ventre...»?', opts: ['Cristo Rei', 'Salvador', 'Jesus', 'Emmanuel'], ans: 2, fact: 'A primeira parte da Avé Maria vem diretamente do Evangelho: as saudações do Anjo Gabriel e de Santa Isabel.' },
+        { q: 'Como começa o Credo (Profissão de Fé)?', opts: ['Creio em Jesus Cristo', 'Creio em Deus, Pai todo-poderoso, Criador do céu e da terra', 'Em nome do Pai e do Filho', 'Glória a Deus nas alturas'], ans: 1, fact: 'O Credo resume o essencial da fé cristã em Deus Pai, Jesus Cristo Filho e Espírito Santo.' },
+        { q: 'Como termina a oração do Glória ao Pai: «Glória ao Pai e ao Filho e ao Espírito Santo...»?', opts: ['Para todo o sempre', 'Como era no princípio, agora e sempre', 'Assim na terra como no céu', 'Agora e na hora da nossa morte'], ans: 1, fact: 'O Glória ao Pai é uma oração curta de louvor à Santíssima Trindade.' }
+      ],
+      bonus: [
+        { q: 'Como começa a oração ao Anjo da Guarda: «Santo Anjo do Senhor, meu...»?', opts: ['melhor amigo', 'zeloso guardador', 'grande protetor', 'fiel companheiro'], ans: 1, fact: '"Santo Anjo do Senhor, meu zeloso guardador, já que a ti me confiou a piedade divina..."' },
+        { q: 'Que palavras dizemos ao fazer o Sinal da Cruz?', opts: ['Glória a Deus nas alturas', 'Em nome do Pai, e do Filho, e do Espírito Santo', 'Senhor, tende piedade de nós', 'Paz e bem a todos'], ans: 1, fact: 'Ao fazer o Sinal da Cruz recordamos o amor da Cruz de Jesus e a Santíssima Trindade.' }
+      ]
+    },
+    {
+      id: 'jesus',
+      title: 'Vida de Jesus e Grandes Festas Cristãs',
+      shortTitle: 'Vida de Jesus',
+      questions: [
+        { q: 'O que celebramos no Natal (25 de dezembro)?', opts: ['O Batismo de Jesus', 'O Nascimento de Jesus em Belém', 'A Ressurreição de Jesus', 'A vinda do Espírito Santo'], ans: 1, fact: 'No Natal celebramos que Deus se fez menino por amor a nós e nasceu em Belém.' },
+        { q: 'Qual é o tempo de preparação de 4 semanas antes do Natal?', opts: ['Quaresma', 'Advento', 'Páscoa', 'Tempo Comum'], ans: 1, fact: 'No Advento acendemos uma vela da coroa a cada domingo enquanto preparamos o coração para o Natal.' },
+        { q: 'Quem batizou Jesus no rio Jordão?', opts: ['São Pedro', 'São José', 'São João Batista', 'São Paulo'], ans: 2, fact: 'Quando Jesus foi batizado por João Batista, ouviu-se a voz do Pai e o Espírito Santo desceu como pomba.' },
+        { q: 'Quantos Apóstolos escolheu Jesus para O acompanharem mais de perto na sua missão?', opts: ['Sete', 'Dez', 'Doze', 'Quinze'], ans: 2, fact: 'Os 12 Apóstolos foram os amigos mais próximos de Jesus que continuaram a anunciar o Evangelho.' },
+        { q: 'Na Quinta-Feira Santa, o que celebrou Jesus com os Apóstolos antes de morrer?', opts: ['O Natal', 'A Última Ceia (onde instituiu a Eucaristia e lavou os pés)', 'A Ascensão', 'O Domingo de Ramos'], ans: 1, fact: 'Na Última Ceia, Jesus deu-nos o mandamento de nos amarmos uns aos outros como Ele nos amou.' },
+        { q: 'O que recordamos na Sexta-Feira Santa?', opts: ['A entrada de Jesus em Jerusalém', 'A Paixão e Morte de Jesus na Cruz', 'A vinda dos Reis Magos', 'O Nascimento da Igreja'], ans: 1, fact: 'Na Sexta-Feira Santa olhamos para a Cruz com gratidão, sabendo que Jesus deu a vida por todos.' },
+        { q: 'Qual é a festa mais importante de todo o ano para os cristãos, onde celebramos que Jesus ressuscitou?', opts: ['Natal', 'Páscoa', 'Dia de Todos os Santos', 'Dia de Reis'], ans: 1, fact: 'A Páscoa é o coração da fé cristã: Jesus venceu a morte e está vivo no meio de nós!' },
+        { q: 'Qual é o tempo de 40 dias de preparação para a Páscoa, que começa na Quarta-Feira de Cinzas?', opts: ['Advento', 'Pentecostes', 'Quaresma', 'Natal'], ans: 2, fact: 'Durante a Quaresma somos convidados a rezar mais, partilhar com quem precisa e melhorar as nossas atitudes.' }
+      ],
+      bonus: [
+        { q: 'O que celebramos no Domingo de Ramos, uma semana antes da Páscoa?', opts: ['O Nascimento de Maria', 'A entrada alegre de Jesus em Jerusalém aclamado com ramos', 'A pesca milagrosa', 'A vinda do Espírito Santo'], ans: 1, fact: 'No Domingo de Ramos levamos ramos bentos à Missa para acolher Jesus como Rei da Paz.' },
+        { q: 'O que recordamos na festa da Ascensão do Senhor?', opts: ['A subida de Jesus ao Céu junto de Deus Pai', 'O Batismo no rio Jordão', 'A visita dos Reis Magos', 'O início do Advento'], ans: 0, fact: 'Antes de subir ao Céu, Jesus prometeu aos discípulos: "Estarei sempre convosco até ao fim dos tempos".' }
+      ]
+    },
+    {
+      id: 'sacramentos',
+      title: 'Os 7 Sacramentos',
+      shortTitle: 'Sacramentos',
+      questions: [
+        { q: 'Quantos Sacramentos existem na Igreja Católica?', opts: ['Cinco', 'Sete', 'Dez', 'Doze'], ans: 1, fact: 'Os 7 Sacramentos acompanham toda a vida do cristão, do nascimento até aos momentos mais importantes.' },
+        { q: 'Qual é o Sacramento que é a «porta de entrada» na Igreja e nos torna filhos de Deus?', opts: ['Eucaristia', 'Batismo', 'Crisma', 'Reconciliação'], ans: 1, fact: 'Pelo Batismo entramos na família de Deus e passamos a fazer parte da Igreja.' },
+        { q: 'Que sinal principal (além das palavras) é usado pelo padre no Batismo?', opts: ['Pão', 'Água', 'Cinzas', 'Incenso'], ans: 1, fact: 'A água simboliza vida nova e purificação; também se usa a veste branca, o óleo do Crisma e a vela.' },
+        { q: 'Qual é o Sacramento em que recebemos o Corpo e o Sangue de Jesus na Missa?', opts: ['Batismo', 'Eucaristia', 'Unção dos Doentes', 'Matrimónio'], ans: 1, fact: 'A Eucaristia é o alimento espiritual que nos une a Jesus e uns aos outros como irmãos.' },
+        { q: 'Que Sacramento nos dá o perdão de Deus quando reconhecemos os nossos pecados e queremos mudar?', opts: ['Crisma', 'Ordem', 'Reconciliação (Confissão)', 'Batismo'], ans: 2, fact: 'Na Reconciliação experimentamos que Deus perdoa sempre quem se arrepende de coração.' },
+        { q: 'Qual é o Sacramento em que confirmamos a nossa fé e recebemos a força especial do Espírito Santo (geralmente com o Bispo)?', opts: ['Matrimónio', 'Batismo', 'Crisma (Confirmação)', 'Reconciliação'], ans: 2, fact: 'No Crisma somos ungidos com o óleo do Crisma para sermos testemunhas corajosas de Jesus.' },
+        { q: 'Que Sacramento fortalece e conforta as pessoas que estão gravemente doentes ou muito idosas?', opts: ['Ordem', 'Matrimónio', 'Unção dos Doentes', 'Crisma'], ans: 2, fact: 'Na Unção dos Doentes o padre reza pelo doente e unge-o com óleo santo para lhe dar paz e coragem.' },
+        { q: 'Qual é o Sacramento pelo qual um homem e uma mulher se unem diante de Deus para formar uma família cristã?', opts: ['Ordem', 'Matrimónio', 'Batismo', 'Eucaristia'], ans: 1, fact: 'No Matrimónio os noivos prometem amar-se e ser fiéis toda a vida com a bênção de Deus.' }
+      ],
+      bonus: [
+        { q: 'Que Sacramento recebem os padres, diáconos e bispos para servir a comunidade da Igreja?', opts: ['Ordem', 'Crisma', 'Matrimónio', 'Unção dos Doentes'], ans: 0, fact: 'Pelo Sacramento da Ordem, os sacerdotes dedicam a sua vida a celebrar os Sacramentos e guiar o povo de Deus.' },
+        { q: 'Quais são os 3 Sacramentos chamados de «Iniciação Cristã»?', opts: ['Batismo, Reconciliação e Matrimónio', 'Batismo, Crisma e Eucaristia', 'Eucaristia, Ordem e Unção', 'Batismo, Ordem e Matrimónio'], ans: 1, fact: 'Batismo, Crisma e Eucaristia são os três pilares que nos tornam cristãos completos na Igreja.' }
+      ]
+    },
+    {
+      id: 'doutrina',
+      title: 'Doutrina Cristã (Fé e Mandamentos)',
+      shortTitle: 'Doutrina',
+      questions: [
+        { q: 'Quem são as três Pessoas da Santíssima Trindade (um só Deus em três Pessoas)?', opts: ['Jesus, Maria e José', 'Pai, Filho e Espírito Santo', 'Pedro, Tiago e João', 'Deus, Anjos e Santos'], ans: 1, fact: 'Sempre que fazemos o Sinal da Cruz ou rezamos o Glória ao Pai proclamamos a Santíssima Trindade.' },
+        { q: 'Em quantas grandes partes se divide a Bíblia Sagrada?', opts: ['Três', 'Duas (Antigo e Novo Testamento)', 'Quatro', 'Sete'], ans: 1, fact: 'O Antigo Testamento prepara a vinda de Jesus; o Novo Testamento conta a sua vida e o início da Igreja.' },
+        { q: 'Quem são os 4 Evangelistas que escreveram sobre a vida e os ensinamentos de Jesus?', opts: ['Pedro, Paulo, Tiago e André', 'Mateus, Marcos, Lucas e João', 'Moisés, David, Noé e Abraão', 'Gabriel, Miguel, Rafael e José'], ans: 1, fact: 'Os quatro Evangelhos são a parte mais importante da Bíblia para conhecer Jesus.' },
+        { q: 'Quantos são os Mandamentos da Lei de Deus?', opts: ['Cinco', 'Sete', 'Dez', 'Doze'], ans: 2, fact: 'Os Dez Mandamentos ajudam-nos a viver com respeito, verdade e amor para com Deus e com os outros.' },
+        { q: 'Qual é o maior Mandamento que Jesus nos ensinou e que resume todos os outros?', opts: ['Ir à igreja apenas no Natal', 'Amar a Deus sobre todas as coisas e ao próximo como a nós mesmos', 'Nunca fazer perguntas', 'Rezar apenas antes de dormir'], ans: 1, fact: 'Amar a Deus e amar o próximo são dois lados da mesma moeda: quem ama a Deus ama os irmãos.' },
+        { q: 'O que significa a palavra «Amén» no final das nossas orações?', opts: ['Adeus', 'Silêncio', 'Assim seja / Eu acredito', 'Bom dia'], ans: 2, fact: '"Amén" é uma palavra antiga que significa "sim, é verdade, assim seja!".' },
+        { q: 'O que significa a palavra «Credo»?', opts: ['Eu quero', 'Eu creio (eu acredito)', 'Eu agradeço', 'Eu escuto'], ans: 1, fact: 'Na Festa da Profissão de Fé (6.º ano), cada criança proclama o Credo diante da comunidade.' },
+        { q: 'Quem é a Mãe de Jesus que disse «Sim» a Deus quando o Anjo Gabriel a visitou?', opts: ['Santa Isabel', 'Santa Marta', 'Virgem Maria (Nossa Senhora)', 'Santa Ana'], ans: 2, fact: 'Maria respondeu com confiança: "Faça-se em mim segundo a tua palavra".' }
+      ],
+      bonus: [
+        { q: 'Quando dizemos no Credo que Deus é «Criador do céu e da terra», o que acreditamos?', opts: ['Que o mundo surgiu sem sentido', 'Que tudo o que existe foi criado por Deus por amor', 'Que Deus só criou as igrejas', 'Que apenas os animais foram criados por Deus'], ans: 1, fact: 'Toda a natureza e cada pessoa são criação do amor de Deus — por isso devemos cuidar bem do planeta!' },
+        { q: 'Qual foi a oração que o próprio Jesus ensinou aos seus amigos quando lhe pediram para aprender a rezar?', opts: ['Avé Maria', 'Pai Nosso', 'Salvé Rainha', 'Anjo da Guarda'], ans: 1, fact: 'O Pai Nosso é a oração que une todos os cristãos do mundo inteiro.' }
+      ]
+    },
+    {
+      id: 'igreja',
+      title: 'A Igreja, Nossa Família',
+      shortTitle: 'Igreja',
+      questions: [
+        { q: 'Antes de ser um edifício de pedra, o que é realmente a Igreja?', opts: ['Uma escola', 'A família / comunidade de todos os batizados que seguem Jesus', 'Um museu antigo', 'Apenas os padres'], ans: 1, fact: 'A palavra "Igreja" significa "assembleia reunida": somos todos nós que acreditamos em Jesus!' },
+        { q: 'Quem é o chefe visível de toda a Igreja Católica no mundo (sucessor de São Pedro)?', opts: ['O Pároco', 'O Catequista', 'O Papa', 'Um Rei'], ans: 2, fact: 'O Papa é o Bispo de Roma e trabalha para manter toda a Igreja unida no amor de Cristo.' },
+        { q: 'Qual é o dia da semana dedicado especialmente a celebrar a Missa em comunidade (o Dia do Senhor)?', opts: ['Sexta-feira', 'Sábado', 'Domingo', 'Segunda-feira'], ans: 2, fact: 'Celebramos o Domingo porque foi nesse primeiro dia da semana que Jesus ressuscitou.' },
+        { q: 'Que festa celebramos 50 dias depois da Páscoa, recordando a vinda do Espírito Santo e o nascimento da Igreja?', opts: ['Natal', 'Epifania', 'Pentecostes', 'Quaresma'], ans: 2, fact: 'No Pentecostes o Espírito Santo encheu os Apóstolos de coragem para anunciar Jesus ao mundo.' },
+        { q: 'Na igreja, como se chama o pequeno cofre/armário (com uma luz vermelha acesa ao lado) onde se guarda Jesus na Eucaristia?', opts: ['Pia batismal', 'Sacrário', 'Confessionário', 'Campanário'], ans: 1, fact: 'Quando vemos a luz vermelha acesa junto ao Sacrário, sabemos que Jesus está ali presente na Eucaristia.' },
+        { q: 'Como se chama a mesa principal no centro da igreja onde se celebra a Eucaristia na Missa?', opts: ['Ambão', 'Altar', 'Banco', 'Sacristia'], ans: 1, fact: 'O Altar representa o próprio Cristo e é a mesa onde partilhamos o Pão da Vida.' },
+        { q: 'Como se chama o conjunto das paróquias de uma região guiadas por um Bispo?', opts: ['Freguesia', 'Concelho', 'Diocese', 'Capela'], ans: 2, fact: 'Em Portugal existem várias Dioceses (como Lisboa, Porto, Braga, Coimbra, etc.), cada uma com o seu Bispo.' },
+        { q: 'Como se chama o grupo de cristãos da nossa terra/bairro, orientado pelo pároco?', opts: ['Escola', 'Paróquia', 'Assembleia', 'Clube'], ans: 1, fact: 'A nossa Paróquia é a casa onde celebramos a fé, a catequese e os Sacramentos em comunidade.' }
+      ],
+      bonus: [
+        { q: 'Como se chama o lugar (estante) na igreja de onde se leem as leituras da Bíblia e o Evangelho na Missa?', opts: ['Sacrário', 'Ambão', 'Altar', 'Coro'], ans: 1, fact: 'Do Ambão é proclamada a Palavra de Deus para toda a assembleia escutar.' },
+        { q: 'Porque chamamos também a Nossa Senhora «Mãe da Igreja»?', opts: ['Porque nasceu em Roma', 'Porque Jesus, na Cruz, no-la deu como Mãe de todos os seus discípulos', 'Porque escreveu os Evangelhos', 'Porque construiu a primeira capela'], ans: 1, fact: 'Maria acompanha sempre a família da Igreja com o seu carinho de Mãe.' }
+      ]
+    }
+  ];
+
+  const SURPRISE_EVENTS = [
+    { title: 'Chuva de Graça!', desc: 'Todas as equipas recebem +150 pontos de espírito de equipa!', fn: (st) => st.teams.forEach(t => t.score += 150) },
+    { title: 'Espírito Solidário', desc: 'A equipa com menos pontos recebe um bónus de +250 pontos!', fn: (st) => {
+      const min = Math.min(...st.teams.map(t => t.score));
+      st.teams.filter(t => t.score === min).forEach(t => t.score += 250);
+    }},
+    { title: 'Renovação de Trunfos', desc: 'Cada equipa recupera 1 trunfo à escolha (se já tiver gasto algum)!', fn: (st) => {
+      st.teams.forEach(t => {
+        const spent = Object.keys(t.trunfos).find(k => !t.trunfos[k]);
+        if (spent) t.trunfos[spent] = true;
+      });
+    }},
+    { title: 'Bónus de Liderança Partilhada', desc: 'Quem tiver a maior sequência de acertos ganha +200 pontos!', fn: (st) => {
+      const max = Math.max(...st.teams.map(t => t.bestStreak || 0));
+      if (max > 0) st.teams.filter(t => (t.bestStreak || 0) === max).forEach(t => t.score += 200);
+    }}
+  ];
+
+  /* =========================================================
+     4. GAME STATE & PERSISTENCE
+     ========================================================= */
+  const STORAGE_KEY = 'lumen_catequese_v2';
+  let customBank = loadCustomBank();
+
+  function loadCustomBank() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY + '_custom');
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return { oracoes: [], jesus: [], sacramentos: [], doutrina: [], igreja: [] };
+  }
+
+  function saveCustomBank() {
+    try { localStorage.setItem(STORAGE_KEY + '_custom', JSON.stringify(customBank)); } catch {}
+  }
+
+  function defaultTeam(idx) {
+    const names = ['Luz do Farol', 'Estrela Guia', 'Barco de Pedro', 'Chama Viva'];
+    return {
+      id: idx,
+      name: names[idx] || `Grupo ${idx + 1}`,
+      color: TEAM_COLORS[idx].hex,
+      glow: TEAM_COLORS[idx].glow,
+      emblem: EMBLEMS[idx % EMBLEMS.length].id,
+      members: ['Jogador 1', 'Jogador 2', 'Jogador 3', 'Jogador 4'],
+      membersText: 'Jogador 1, Jogador 2, Jogador 3, Jogador 4',
+      nextMemberIdx: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      fastAnswers: 0,
+      totalCorrect: 0,
+      trunfos: { x2: true, fifty: true, help: true, shield: true }
+    };
+  }
+
+  let state = {
+    screen: 'setup', // setup | mesa | play | ranking | interlude | podium
+    roundIdx: 0,     // index into state.activeRounds (0..N-1)
+    qIndex: 0,
+    config: {
+      teamCount: 3,
+      controlMode: 'mesa', // mesa | catechist
+      rotateTop: false,
+      fairRotation: true,
+      questionsPerRound: 8,
+      doubleFinalRound: true,
+      activeRoundIds: THEMATIC_ROUNDS.map(r => r.id)
+    },
+    teams: [defaultTeam(0), defaultTeam(1), defaultTeam(2)],
+    activeRounds: [], // [{ id, title, shortTitle, questions: [...], bonusPool: [...] }]
+    currentReps: [],
+    lastQuestionDelta: [],
+    paused: false,
+    roundState: {}
+  };
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        screen: state.screen,
+        roundIdx: state.roundIdx,
+        qIndex: state.qIndex,
+        config: state.config,
+        teams: state.teams,
+        activeRounds: state.activeRounds,
+        currentReps: state.currentReps,
+        lastQuestionDelta: state.lastQuestionDelta
+      }));
+    } catch {}
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.teams && parsed.activeRounds && parsed.activeRounds.length && parsed.screen && parsed.screen !== 'setup') {
+        return parsed;
+      }
+    } catch {}
+    return null;
+  }
+
+  /* =========================================================
+     5. WAKE LOCK, VISIBILITY & FULLSCREEN
+     ========================================================= */
+  let wakeLock = null;
+  async function requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator && !wakeLock) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      }
+    } catch {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    const hidden = document.visibilityState === 'hidden';
+    AudioEngine.suspendIfHidden(hidden);
+    Music.refreshVolume();
+    if (!hidden && state.screen !== 'setup') requestWakeLock();
+  });
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  /* =========================================================
+     6. HELPERS & CELEBRATION FX
+     ========================================================= */
+  let activeTimer = null;
+  let auxTimer = null;
+
+  function clearTimers() {
+    if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+    if (auxTimer) { clearInterval(auxTimer); auxTimer = null; }
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function escHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  function emblemSvg(id) {
+    return (EMBLEMS.find(e => e.id === id) || EMBLEMS[0]).svg;
+  }
+
+  function parseMembers(text) {
+    const list = String(text || '').split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+    return list.length ? list : ['Jogador 1', 'Jogador 2', 'Jogador 3', 'Jogador 4'];
+  }
+
+  function pickNextReps() {
+    state.currentReps = state.teams.map(t => {
+      const idx = t.nextMemberIdx % t.members.length;
+      t.nextMemberIdx = (idx + 1) % t.members.length;
+      return idx;
+    });
+  }
+
+  function swapRep(teamIdx) {
+    const t = state.teams[teamIdx];
+    state.currentReps[teamIdx] = (state.currentReps[teamIdx] + 1) % t.members.length;
+    render();
+  }
+
+  function isFinalDoubleActive() {
+    return state.config.doubleFinalRound && state.activeRounds.length > 0 && state.roundIdx === state.activeRounds.length - 1;
+  }
+
+  function buildActiveRounds() {
+    const chosenIds = state.config.activeRoundIds.length ? state.config.activeRoundIds : THEMATIC_ROUNDS.map(r => r.id);
+    const countPerRound = state.config.questionsPerRound || 8;
+
+    state.activeRounds = THEMATIC_ROUNDS
+      .filter(r => chosenIds.includes(r.id))
+      .map(r => {
+        const customQs = customBank[r.id] || [];
+        const corePool = [...customQs, ...r.questions];
+        const selected = corePool.slice(0, Math.min(countPerRound, corePool.length));
+        const remainingCore = corePool.slice(selected.length);
+        const bonusPool = [...r.bonus, ...remainingCore];
+        return {
+          id: r.id,
+          title: r.title,
+          shortTitle: r.shortTitle,
+          questions: selected,
+          bonusPool
+        };
+      });
+  }
+
+  function spawnFloatingText(text, color = '#fde073') {
+    const el = document.createElement('div');
+    el.className = 'float-score-pop';
+    el.style.color = color;
+    el.textContent = text;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1400);
+  }
+
+  function addPoints(teamIdx, pts) {
+    const t = state.teams[teamIdx];
+    let finalPts = pts;
+    let streakBonus = false;
+    if (pts > 0) {
+      if (isFinalDoubleActive()) {
+        finalPts *= 2;
+      }
+      if (state.roundState.activeX2 === teamIdx) {
+        finalPts *= 2;
+        state.roundState.activeX2 = null;
+      }
+      t.streak += 1;
+      t.totalCorrect = (t.totalCorrect || 0) + 1;
+      if (t.streak > t.bestStreak) t.bestStreak = t.streak;
+      if (t.streak >= 3) {
+        finalPts += 150;
+        streakBonus = true;
+      }
+      state.lastQuestionDelta[teamIdx] = (state.lastQuestionDelta[teamIdx] || 0) + finalPts;
+      spawnFloatingText(streakBonus ? `+${finalPts} pts! 🔥 EM CHAMAS!` : `+${finalPts} pts!`, t.color);
+      burstFX(t.color);
+    } else if (pts < 0) {
+      t.streak = 0;
+    }
+    t.score = Math.max(0, t.score + finalPts);
+    renderTopbar();
+    saveState();
+    return finalPts;
+  }
+
+  function resetOtherStreaks(winnerIdx) {
+    state.teams.forEach((t, i) => { if (i !== winnerIdx) t.streak = 0; });
+  }
+
+  function syncMusicMood() {
+    if (state.screen === 'podium') Music.setMood('victory');
+    else if (state.screen === 'play' && isFinalDoubleActive()) Music.setMood('action');
+    else if (state.screen === 'play') Music.setMood('quiz');
+    else Music.setMood('menu');
+  }
+
+  /* =========================================================
+     7. TOPBAR & MODALS
+     ========================================================= */
+  const topbar = document.getElementById('topbar');
+  const stage = document.getElementById('stage');
+  const modalRoot = document.getElementById('modal-root');
+
+  function renderTopbar() {
+    if (state.screen === 'setup') {
+      topbar.classList.add('hidden');
+      return;
+    }
+    topbar.classList.remove('hidden');
+
+    const rPill = document.getElementById('round-pill');
+    const dblPill = document.getElementById('double-pill');
+    const curR = state.activeRounds[state.roundIdx];
+
+    if (state.screen === 'podium') {
+      rPill.innerHTML = `${roundBadgeSvg('jesus')} Pódio Final`;
+      dblPill.classList.add('hidden');
+    } else if (curR) {
+      rPill.innerHTML = `${roundBadgeSvg(curR.id)} R${state.roundIdx + 1} · ${escHtml(curR.shortTitle)}`;
+      dblPill.classList.toggle('hidden', !isFinalDoubleActive());
+    }
+
+    const strip = document.getElementById('scoreboard-strip');
+    strip.innerHTML = state.teams.map((t, i) => `
+      <div class="team-pill ${state.roundState.buzzedTeam === i ? 'active-buzz' : ''}"
+           style="--team-color:${t.color}; --team-glow:${t.glow}"
+           data-team-pill="${i}">
+        <span style="color:${t.color}; display:flex">${emblemSvg(t.emblem)}</span>
+        <span class="t-name">${escHtml(t.name)}</span>
+        <span class="t-score">${t.score}</span>
+        ${t.streak >= 2 ? `<span class="t-streak">🔥${t.streak}</span>` : ''}
+      </div>
+    `).join('');
+
+    strip.querySelectorAll('[data-team-pill]').forEach(el => {
+      el.onclick = () => openTeamModal(Number(el.dataset.teamPill));
+    });
+
+    const btnMusic = document.getElementById('btn-music');
+    const musicOn = Music.isEnabled();
+    btnMusic.classList.toggle('active', musicOn);
+    btnMusic.classList.toggle('music-on', musicOn);
+    btnMusic.innerHTML = musicOn
+      ? '<span>🎵</span><span class="eq-bars"><i></i><i></i><i></i></span>'
+      : '<span>🔕</span>';
+
+    document.getElementById('btn-pause').textContent = state.paused ? '▶️' : '⏸️';
+    document.getElementById('btn-pause').classList.toggle('active', state.paused);
+    document.getElementById('btn-mute').textContent = Sound.isMuted() ? '🔇' : '🔊';
+  }
+
+  function closeModal() {
+    modalRoot.classList.add('hidden');
+    modalRoot.innerHTML = '';
+  }
+
+  function openTeamModal(idx) {
+    const t = state.teams[idx];
+    modalRoot.classList.remove('hidden');
+    modalRoot.innerHTML = `
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px">
+          <h2 style="display:flex; align-items:center; gap:10px; color:${t.color}">
+            ${emblemSvg(t.emblem)} ${escHtml(t.name)}
+          </h2>
+          <button class="btn btn-sm" id="m-close">Fechar</button>
+        </div>
+        <p style="color:var(--text-muted); margin-top:0">Ajuste rápido de pontuação ou trunfos (controlo do catequista).</p>
+        <div style="display:flex; align-items:center; justify-content:center; gap:14px; margin:18px 0">
+          <button class="btn btn-danger btn-sm" data-delta="-100">-100</button>
+          <button class="btn btn-sm" data-delta="-50">-50</button>
+          <div style="font-size:2rem; font-weight:900; color:var(--gold-bright); min-width:100px; text-align:center" id="m-score">${t.score}</div>
+          <button class="btn btn-sm" data-delta="50">+50</button>
+          <button class="btn btn-success btn-sm" data-delta="100">+100</button>
+        </div>
+        <h3 style="font-size:0.9rem; color:var(--gold-bright); margin-bottom:8px">Trunfos (toca para repor/gastar)</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px">
+          ${[
+            ['x2', '⚡ 2x Pontos'],
+            ['fifty', '✂️ 50/50'],
+            ['help', '🗣️ Ajuda Equipa'],
+            ['shield', '🛡️ Escudo']
+          ].map(([k, lbl]) => `
+            <button class="trunfo-btn ${t.trunfos[k] ? 'active-now' : ''}" data-trunfo-toggle="${k}">
+              ${lbl}: ${t.trunfos[k] ? 'Disponível' : 'Gasto'}
+            </button>
+          `).join('')}
+        </div>
+        <div style="font-size:0.88rem; color:var(--text-muted)">
+          <strong>Membros:</strong> ${t.members.map(escHtml).join(', ')}
+        </div>
+      </div>
+    `;
+    modalRoot.querySelector('#m-close').onclick = closeModal;
+    modalRoot.querySelectorAll('[data-delta]').forEach(b => {
+      b.onclick = () => {
+        t.score = Math.max(0, t.score + Number(b.dataset.delta));
+        modalRoot.querySelector('#m-score').textContent = t.score;
+        renderTopbar();
+        saveState();
+      };
+    });
+    modalRoot.querySelectorAll('[data-trunfo-toggle]').forEach(b => {
+      b.onclick = () => {
+        const k = b.dataset.trunfoToggle;
+        t.trunfos[k] = !t.trunfos[k];
+        openTeamModal(idx);
+        saveState();
+      };
+    });
+  }
+
+  function openQuestionEditor() {
+    modalRoot.classList.remove('hidden');
+    const totalCustom = Object.values(customBank).reduce((acc, a) => acc + a.length, 0);
+    modalRoot.innerHTML = `
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+          <h2 style="color:var(--gold-bright)">Editor de Perguntas</h2>
+          <button class="btn btn-sm" id="ed-close">Fechar</button>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0">
+          Adiciona perguntas de escolha múltipla a qualquer ronda temática (ficam guardadas neste tablet).
+        </p>
+        <div style="display:flex; flex-direction:column; gap:10px">
+          <label style="font-size:0.85rem; font-weight:700">Ronda Temática</label>
+          <select id="ed-theme" class="field-input">
+            ${THEMATIC_ROUNDS.map((r, idx) => `<option value="${r.id}">Ronda ${idx + 1}: ${r.title}</option>`).join('')}
+          </select>
+          <label style="font-size:0.85rem; font-weight:700">Pergunta</label>
+          <input id="ed-q" class="field-input" placeholder="Ex: Como continua a oração...?">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+            <input id="ed-o0" class="field-input" placeholder="Opção A">
+            <input id="ed-o1" class="field-input" placeholder="Opção B">
+            <input id="ed-o2" class="field-input" placeholder="Opção C">
+            <input id="ed-o3" class="field-input" placeholder="Opção D">
+          </div>
+          <label style="font-size:0.85rem; font-weight:700">Resposta Correta</label>
+          <select id="ed-ans" class="field-input">
+            <option value="0">Opção A</option>
+            <option value="1">Opção B</option>
+            <option value="2">Opção C</option>
+            <option value="3">Opção D</option>
+          </select>
+          <input id="ed-fact" class="field-input" placeholder="Curiosidade 'Sabias que...?' (opcional)">
+          <button class="btn btn-gold btn-sm" id="ed-save">Guardar Pergunta</button>
+        </div>
+        <div style="margin-top:12px; font-size:0.85rem; color:var(--text-muted)">
+          Perguntas personalizadas guardadas: <strong>${totalCustom}</strong>.
+        </div>
+      </div>
+    `;
+    modalRoot.querySelector('#ed-close').onclick = closeModal;
+    modalRoot.querySelector('#ed-save').onclick = () => {
+      const rId = modalRoot.querySelector('#ed-theme').value;
+      const q = modalRoot.querySelector('#ed-q').value.trim();
+      const opts = [0,1,2,3].map(i => modalRoot.querySelector(`#ed-o${i}`).value.trim());
+      if (!q || opts.some(o => !o)) { alert('Preenche a pergunta e as 4 opções.'); return; }
+      const item = {
+        q,
+        opts,
+        ans: Number(modalRoot.querySelector('#ed-ans').value),
+        fact: modalRoot.querySelector('#ed-fact').value.trim() || 'Pergunta personalizada do catequista!'
+      };
+      if (!customBank[rId]) customBank[rId] = [];
+      customBank[rId].push(item);
+      const activeMatch = state.activeRounds.find(r => r.id === rId);
+      if (activeMatch) activeMatch.questions.push(item);
+      saveCustomBank();
+      openQuestionEditor();
+    };
+  }
+
+  /* =========================================================
+     8. SETUP SCREEN
+     ========================================================= */
+  function renderSetup() {
+    clearTimers();
+    syncMusicMood();
+    renderTopbar();
+    const saved = loadSavedState();
+    const musicOn = Music.isEnabled();
+    const totalSelectedQ = state.config.activeRoundIds.length * state.config.questionsPerRound;
+
+    stage.innerHTML = `
+      <div class="card" style="max-height: 94vh; overflow-y: auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px">
+          <div style="display:flex; align-items:center; gap:14px">
+            ${lumiMascotSvg('happy', 74)}
+            <div>
+              <h1 class="title-hero" style="text-align:left">LUMEN: O Grande Desafio</h1>
+              <p class="subtitle" style="text-align:left">Concurso de Catequese · 6.º Ano · Escolha Múltipla (${totalSelectedQ} perguntas)</p>
+              ${!Music.isUnlocked() && musicOn ? `
+                <div class="music-unlock-pill" id="music-unlock-hint" style="margin-top:6px">
+                  🎵 Toca no ecrã para ativar a música de fundo!
+                </div>
+              ` : ''}
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            ${saved ? `<button class="btn btn-success btn-sm" id="btn-resume-saved">▶️ Continuar Jogo</button>` : ''}
+            <button class="btn btn-sm ${musicOn ? 'music-on' : ''}" id="btn-setup-music">
+              ${musicOn ? '🎵 Música: ON <span class="eq-bars"><i></i><i></i><i></i></span>' : '🔕 Música: OFF'}
+            </button>
+            <button class="btn btn-sm" id="btn-setup-editor">📝 Perguntas</button>
+            <button class="btn btn-sm" id="btn-setup-fs">⛶ Ecrã Cheio</button>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-section">
+            <h3>1. Grupos & Controlo no Tablet</h3>
+            <div style="margin-bottom:10px">
+              <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px">Número de grupos</div>
+              <div class="seg-group">
+                ${[2,3,4].map(n => `<button class="seg-btn ${state.config.teamCount === n ? 'selected' : ''}" data-tcount="${n}">${n} Grupos</button>`).join('')}
+              </div>
+            </div>
+            <div style="margin-bottom:10px">
+              <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px">Modo de resposta</div>
+              <div class="seg-group">
+                <button class="seg-btn ${state.config.controlMode === 'mesa' ? 'selected' : ''}" data-cmode="mesa">Modo Mesa (Buzzers)</button>
+                <button class="seg-btn ${state.config.controlMode === 'catechist' ? 'selected' : ''}" data-cmode="catechist">Modo Catequista</button>
+              </div>
+            </div>
+            <div class="toggle-row" id="tog-rotate">
+              <span>Rodar buzzers do topo 180° (jogadores frente a frente)</span>
+              <div class="switch ${state.config.rotateTop ? 'on' : ''}"></div>
+            </div>
+          </div>
+
+          <div class="setup-section">
+            <h3>2. Rondas Temáticas & Duração</h3>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px">
+              <span style="font-size:0.88rem">Perguntas por ronda: <strong style="color:var(--gold-bright)">${state.config.questionsPerRound}</strong></span>
+              <input type="range" min="4" max="8" value="${state.config.questionsPerRound}" id="rng-qcount" style="flex:1">
+            </div>
+            <div class="toggle-row" id="tog-double">
+              <span>⚡ Ronda Final a Dobrar (2x Pontos para emoção até ao fim!)</span>
+              <div class="switch ${state.config.doubleFinalRound ? 'on' : ''}"></div>
+            </div>
+            <div class="toggle-row" id="tog-fair">
+              <span>Rotação justa "À Mesa!" (todos os membros participam)</span>
+              <div class="switch ${state.config.fairRotation ? 'on' : ''}"></div>
+            </div>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin:6px 0">Rondas incluídas</div>
+            <div class="theme-chips">
+              ${THEMATIC_ROUNDS.map((r, i) => `
+                <button class="chip-toggle ${state.config.activeRoundIds.includes(r.id) ? 'on' : ''}" data-rselect="${r.id}">
+                  ${state.config.activeRoundIds.includes(r.id) ? '✓' : '+'} ${i + 1}. ${r.shortTitle}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="setup-section" style="margin-top:14px">
+          <h3>3. Equipas & Nomes dos Membros (para o sorteio "À Mesa!")</h3>
+          <div class="teams-editor">
+            ${state.teams.slice(0, state.config.teamCount).map((t, i) => `
+              <div class="team-config-card" style="--team-color:${t.color}">
+                <div class="team-config-head">
+                  <button class="emblem-btn" data-cycle-emblem="${i}" title="Mudar emblema" style="color:${t.color}">
+                    ${emblemSvg(t.emblem)}
+                  </button>
+                  <input class="field-input" data-tname="${i}" value="${escHtml(t.name)}" placeholder="Nome do grupo">
+                </div>
+                <textarea class="field-input" rows="2" data-tmembers="${i}" placeholder="Nomes separados por vírgula...">${escHtml(t.membersText)}</textarea>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; margin-top:18px">
+          <button class="btn btn-gold" style="min-width:290px; font-size:1.22rem" id="btn-start-game">
+            ✨ Começar O Grande Desafio
+          </button>
+        </div>
+      </div>
+    `;
+
+    if (saved) {
+      stage.querySelector('#btn-resume-saved').onclick = () => {
+        Object.assign(state, saved);
+        state.paused = false;
+        state.roundState = {};
+        Music.unlock();
+        requestWakeLock();
+        Sound.buzz();
+        render();
+      };
+    }
+
+    stage.querySelector('#btn-setup-music').onclick = () => {
+      Music.setEnabled(!Music.isEnabled());
+      renderSetup();
+    };
+    stage.querySelector('#btn-setup-editor').onclick = openQuestionEditor;
+    stage.querySelector('#btn-setup-fs').onclick = toggleFullscreen;
+
+    stage.querySelectorAll('[data-tcount]').forEach(b => {
+      b.onclick = () => {
+        const n = Number(b.dataset.tcount);
+        state.config.teamCount = n;
+        while (state.teams.length < n) state.teams.push(defaultTeam(state.teams.length));
+        renderSetup();
+      };
+    });
+
+    stage.querySelectorAll('[data-cmode]').forEach(b => {
+      b.onclick = () => { state.config.controlMode = b.dataset.cmode; renderSetup(); };
+    });
+
+    stage.querySelector('#tog-rotate').onclick = () => { state.config.rotateTop = !state.config.rotateTop; renderSetup(); };
+    stage.querySelector('#tog-double').onclick = () => { state.config.doubleFinalRound = !state.config.doubleFinalRound; renderSetup(); };
+    stage.querySelector('#tog-fair').onclick = () => { state.config.fairRotation = !state.config.fairRotation; renderSetup(); };
+    const rng = stage.querySelector('#rng-qcount');
+    if (rng) rng.oninput = () => { state.config.questionsPerRound = Number(rng.value); renderSetup(); };
+
+    stage.querySelectorAll('[data-rselect]').forEach(b => {
+      b.onclick = () => {
+        const id = b.dataset.rselect;
+        if (state.config.activeRoundIds.includes(id)) {
+          if (state.config.activeRoundIds.length > 1) state.config.activeRoundIds = state.config.activeRoundIds.filter(x => x !== id);
+        } else {
+          state.config.activeRoundIds.push(id);
+        }
+        renderSetup();
+      };
+    });
+
+    stage.querySelectorAll('[data-cycle-emblem]').forEach(b => {
+      b.onclick = () => {
+        const i = Number(b.dataset.cycleEmblem);
+        const cur = EMBLEMS.findIndex(e => e.id === state.teams[i].emblem);
+        state.teams[i].emblem = EMBLEMS[(cur + 1) % EMBLEMS.length].id;
+        renderSetup();
+      };
+    });
+
+    stage.querySelectorAll('[data-tname]').forEach(inp => {
+      inp.oninput = () => { state.teams[Number(inp.dataset.tname)].name = inp.value || `Grupo ${Number(inp.dataset.tname) + 1}`; };
+    });
+
+    stage.querySelectorAll('[data-tmembers]').forEach(inp => {
+      inp.oninput = () => {
+        const i = Number(inp.dataset.tmembers);
+        state.teams[i].membersText = inp.value;
+        state.teams[i].members = parseMembers(inp.value);
+      };
+    });
+
+    stage.querySelector('#btn-start-game').onclick = () => {
+      Music.unlock();
+      state.teams = state.teams.slice(0, state.config.teamCount).map(t => ({
+        ...t,
+        members: parseMembers(t.membersText),
+        nextMemberIdx: 0,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        fastAnswers: 0,
+        totalCorrect: 0,
+        trunfos: { x2: true, fifty: true, help: true, shield: true }
+      }));
+      buildActiveRounds();
+      state.roundIdx = 0;
+      state.qIndex = 0;
+      state.paused = false;
+      state.roundState = {};
+      state.lastQuestionDelta = state.teams.map(() => 0);
+      pickNextReps();
+      state.screen = 'mesa';
+      requestWakeLock();
+      Sound.fanfare();
+      burstFX('#fde073');
+      saveState();
+      render();
+    };
+  }
+
+  /* =========================================================
+     9. "À MESA!" CALLOUT SCREEN
+     ========================================================= */
+  function renderMesa() {
+    clearTimers();
+    syncMusicMood();
+    renderTopbar();
+    const curR = state.activeRounds[state.roundIdx];
+    if (!curR) { state.screen = 'podium'; renderPodium(); return; }
+
+    const isDbl = isFinalDoubleActive();
+
+    stage.innerHTML = `
+      <div class="card" style="text-align:center">
+        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:10px">
+          <div class="round-pill">${roundBadgeSvg(curR.id)} Ronda ${state.roundIdx + 1}: ${escHtml(curR.title)} · Pergunta ${state.qIndex + 1} de ${curR.questions.length}</div>
+          ${isDbl ? `<div class="double-badge">⚡ RONDA FINAL 2x PONTOS!</div>` : ''}
+        </div>
+        <div style="display:flex; align-items:center; justify-content:center; gap:14px">
+          ${lumiMascotSvg('excited', 68)}
+          <h1 class="title-hero">À MESA!</h1>
+        </div>
+        <p class="subtitle">Chamem o representante de cada grupo para junto do tablet:</p>
+
+        <div class="mesa-grid">
+          ${state.teams.map((t, i) => `
+            <div class="mesa-card" style="--team-color:${t.color}; --team-glow:${t.glow}; --stagger:${i}">
+              <div style="color:${t.color}; display:flex; align-items:center; gap:6px; font-weight:900">
+                ${emblemSvg(t.emblem)} ${escHtml(t.name)}
+              </div>
+              <div class="mesa-player">${escHtml(t.members[state.currentReps[i]] || 'Jogador')}</div>
+              <button class="btn btn-sm" data-swap="${i}">🔄 Trocar</button>
+            </div>
+          `).join('')}
+        </div>
+
+        <button class="btn btn-gold" style="min-width:260px; font-size:1.25rem" id="btn-mesa-go">
+          ⚡ PRONTOS! VER PERGUNTA
+        </button>
+      </div>
+    `;
+
+    stage.querySelectorAll('[data-swap]').forEach(b => {
+      b.onclick = () => swapRep(Number(b.dataset.swap));
+    });
+
+    stage.querySelector('#btn-mesa-go').onclick = () => {
+      Sound.buzz();
+      state.roundState = {};
+      state.lastQuestionDelta = state.teams.map(() => 0);
+      state.screen = 'play';
+      render();
+    };
+  }
+
+  /* =========================================================
+     10. BUZZER SHELL & TRUNFOS
+     ========================================================= */
+  function renderBuzzersMarkup(position) {
+    const teams = state.teams;
+    const isTop = position === 'top';
+    let list = [];
+    if (state.config.controlMode === 'catechist') {
+      if (isTop) return '';
+      list = teams.map((t, i) => ({ t, i, rot: false }));
+    } else {
+      if (teams.length <= 2) {
+        if (isTop) return '';
+        list = teams.map((t, i) => ({ t, i, rot: false }));
+      } else {
+        const split = Math.ceil(teams.length / 2);
+        if (isTop) list = teams.slice(0, split).map((t, i) => ({ t, i, rot: state.config.rotateTop }));
+        else list = teams.slice(split).map((t, idx) => ({ t, i: split + idx, rot: false }));
+      }
+    }
+
+    const locked = state.roundState.lockedTeams || [];
+    const active = state.roundState.buzzedTeam;
+    const resolved = state.roundState.resolved;
+
+    return `
+      <div class="buzzer-row">
+        ${list.map(({ t, i, rot }) => {
+          const isLocked = locked.includes(i) || resolved || (active !== null && active !== undefined && active !== i);
+          const isWinner = active === i;
+          return `
+            <button class="buzzer-pad ${rot ? 'rotated' : ''} ${isLocked ? 'locked' : ''} ${isWinner ? 'winner' : ''}"
+                    style="--team-color:${t.color}; --team-glow:${t.glow}"
+                    data-buzz="${i}" ${isLocked ? 'disabled' : ''}>
+              <div class="buzzer-team-title">${emblemSvg(t.emblem)} ${escHtml(t.name)}</div>
+              <div class="buzzer-rep">👤 ${escHtml(t.members[state.currentReps[i]] || 'Jogador')}</div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderTrunfosBar(allowedKeys) {
+    const activeTeam = state.roundState.buzzedTeam;
+    if (activeTeam === null || activeTeam === undefined || state.roundState.resolved) return '';
+    const t = state.teams[activeTeam];
+    const labels = { x2: '⚡ 2x Pontos', fifty: '✂️ 50/50', help: '🗣️ Ajuda (15s)', shield: '🛡️ Escudo' };
+    return `
+      <div class="trunfo-bar">
+        <span style="font-size:0.82rem; color:var(--text-muted)">Trunfos de ${escHtml(t.name)}:</span>
+        ${allowedKeys.map(k => `
+          <button class="trunfo-btn ${state.roundState.activeTrunfo === k ? 'active-now' : ''}"
+                  data-use-trunfo="${k}" ${!t.trunfos[k] ? 'disabled' : ''}>
+            ${labels[k]}
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  /* =========================================================
+     11. UNIFIED MULTIPLE-CHOICE ENGINE (No-Flicker Timer UI)
+     ========================================================= */
+  function updateTimerUI() {
+    const rs = state.roundState;
+    const fill = document.getElementById('q-timer-fill');
+    const badge = document.getElementById('q-live-badge');
+    const helpEl = document.getElementById('q-help-badge');
+    if (!fill || !badge) return;
+
+    const basePts = Math.max(250, Math.round(250 + 750 * (rs.timeLeft / rs.maxTime)));
+    const mult = isFinalDoubleActive() ? 2 : 1;
+    const livePts = basePts * mult;
+    const pct = rs.buzzedTeam !== null && !rs.resolved
+      ? (rs.answerTime / 10) * 100
+      : (rs.timeLeft / rs.maxTime) * 100;
+
+    fill.style.width = `${Math.max(0, pct)}%`;
+    if (rs.buzzedTeam !== null && !rs.resolved) {
+      badge.innerHTML = `<span style="color:${state.teams[rs.buzzedTeam].color}">🎙️ ${escHtml(state.teams[rs.buzzedTeam].name)} (${Math.ceil(rs.answerTime)}s)</span>`;
+    } else {
+      badge.innerHTML = `<span>⏱️ ${Math.ceil(rs.timeLeft)}s · ⭐ ${livePts} pts</span>`;
+    }
+    if (helpEl) {
+      helpEl.textContent = rs.helpCountdown > 0 ? `🗣️ Consulta à Equipa: ${rs.helpCountdown}s` : '';
+      helpEl.classList.toggle('hidden', !(rs.helpCountdown > 0));
+    }
+  }
+
+  function renderQuestion() {
+    syncMusicMood();
+    renderTopbar();
+    const curR = state.activeRounds[state.roundIdx];
+    if (!curR) { state.screen = 'podium'; renderPodium(); return; }
+    const q = curR.questions[state.qIndex];
+    if (!q) { advanceRoundOrInterlude(); return; }
+
+    const rs = state.roundState;
+    if (rs.timeLeft === undefined) {
+      rs.timeLeft = 25;
+      rs.maxTime = 25;
+      rs.buzzedTeam = null;
+      rs.answerTime = 10;
+      rs.lockedTeams = [];
+      rs.eliminated = [];
+      rs.resolved = false;
+      rs.feedbackTitle = '';
+    }
+
+    const basePts = Math.max(250, Math.round(250 + 750 * (rs.timeLeft / rs.maxTime)));
+    const mult = isFinalDoubleActive() ? 2 : 1;
+    const livePts = basePts * mult;
+    const pct = rs.buzzedTeam !== null && !rs.resolved
+      ? (rs.answerTime / 10) * 100
+      : (rs.timeLeft / rs.maxTime) * 100;
+
+    const tStyle = ROUND_THEME_STYLES[curR.id] || ROUND_THEME_STYLES.oracoes;
+
+    stage.innerHTML = `
+      <div class="play-arena">
+        ${renderBuzzersMarkup('top')}
+        <div class="center-board">
+          <div class="question-box">
+            <div class="q-meta-row">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+                <span class="q-theme-badge" style="--theme-bg:${tStyle.bg}; --theme-border:${tStyle.border}">
+                  ${roundBadgeSvg(curR.id)} ${escHtml(curR.title)} · ${state.qIndex + 1}/${curR.questions.length}
+                </span>
+                ${mult > 1 ? `<span class="double-badge">⚡ 2x PONTOS</span>` : ''}
+              </div>
+              <div class="live-points-badge" id="q-live-badge">
+                ${rs.buzzedTeam !== null && !rs.resolved
+                  ? `<span style="color:${state.teams[rs.buzzedTeam].color}">🎙️ ${escHtml(state.teams[rs.buzzedTeam].name)} (${Math.ceil(rs.answerTime)}s)</span>`
+                  : `<span>⏱️ ${Math.ceil(rs.timeLeft)}s · ⭐ ${livePts} pts</span>`}
+              </div>
+            </div>
+            <div class="timer-bar-wrap"><div class="timer-bar-fill" id="q-timer-fill" style="width:${Math.max(0, pct)}%"></div></div>
+            <div class="q-text">${escHtml(q.q)}</div>
+            ${renderTrunfosBar(['x2', 'fifty', 'help', 'shield'])}
+            <div id="q-help-badge" class="${rs.helpCountdown > 0 ? '' : 'hidden'}" style="text-align:center; font-weight:900; color:var(--gold-bright); font-size:1.1rem">
+              ${rs.helpCountdown > 0 ? `🗣️ Consulta à Equipa: ${rs.helpCountdown}s` : ''}
+            </div>
+            <div class="options-grid">
+              ${q.opts.map((opt, idx) => {
+                const elim = rs.eliminated.includes(idx);
+                let cls = '';
+                if (rs.resolved) {
+                  if (idx === q.ans) cls = 'correct';
+                  else if (rs.chosenWrong === idx) cls = 'wrong';
+                }
+                const canClick = rs.buzzedTeam !== null && !rs.resolved && !elim;
+                return `
+                  <button class="opt-btn ${elim ? 'eliminated' : ''} ${cls}" data-opt="${idx}" ${!canClick ? 'disabled' : ''}>
+                    <span class="opt-letter opt-c${idx}">${['A','B','C','D'][idx]}</span>
+                    <span>${escHtml(opt)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${rs.resolved ? `
+              <div class="fact-box">
+                <strong>${rs.feedbackTitle}</strong><br>
+                <strong>Sabias que...?</strong> ${escHtml(q.fact)}
+              </div>
+              <div style="display:flex; justify-content:center">
+                <button class="btn btn-gold" id="btn-go-ranking">📊 Ver Pontuação dos Grupos ➡️</button>
+              </div>
+            ` : (rs.buzzedTeam === null ? `<div style="text-align:center; color:var(--text-muted); font-size:0.9rem">Representantes: toquem no vosso botão para responder!</div>` : '')}
+          </div>
+        </div>
+        ${renderBuzzersMarkup('bottom')}
+      </div>
+    `;
+
+    // Bind Buzzers
+    stage.querySelectorAll('[data-buzz]').forEach(btn => {
+      btn.onclick = () => {
+        if (state.paused || rs.buzzedTeam !== null || rs.resolved) return;
+        rs.buzzedTeam = Number(btn.dataset.buzz);
+        rs.answerTime = 10;
+        Sound.buzz();
+        burstFX(state.teams[rs.buzzedTeam].color);
+        Music.refreshVolume();
+        renderQuestion();
+      };
+    });
+
+    // Bind Trunfos
+    stage.querySelectorAll('[data-use-trunfo]').forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.useTrunfo;
+        const t = state.teams[rs.buzzedTeam];
+        if (!t.trunfos[k]) return;
+        t.trunfos[k] = false;
+        Sound.clue();
+        burstFX('#fde073');
+        if (k === 'x2') { rs.activeX2 = rs.buzzedTeam; spawnFloatingText('⚡ 2x ATIVADO!', '#fde073'); }
+        if (k === 'shield') { rs.shieldTeam = rs.buzzedTeam; spawnFloatingText('🛡️ ESCUDO ATIVO!', '#38bdf8'); }
+        if (k === 'fifty') {
+          const wrongs = [0,1,2,3].filter(i => i !== q.ans && !rs.eliminated.includes(i));
+          rs.eliminated.push(...shuffle(wrongs).slice(0, 2));
+        }
+        if (k === 'help') {
+          rs.helpCountdown = 15;
+          Music.refreshVolume();
+          clearInterval(auxTimer);
+          auxTimer = setInterval(() => {
+            if (state.paused) return;
+            rs.helpCountdown -= 1;
+            if (rs.helpCountdown <= 0) {
+              clearInterval(auxTimer);
+              auxTimer = null;
+              Sound.tick(true);
+              Music.refreshVolume();
+            }
+            updateTimerUI();
+          }, 1000);
+        }
+        renderQuestion();
+      };
+    });
+
+    // Bind Options
+    stage.querySelectorAll('[data-opt]').forEach(btn => {
+      btn.onclick = () => {
+        const choice = Number(btn.dataset.opt);
+        if (rs.buzzedTeam === null || rs.resolved) return;
+        const curBasePts = Math.max(250, Math.round(250 + 750 * (rs.timeLeft / rs.maxTime)));
+        if (choice === q.ans) {
+          clearTimers();
+          rs.resolved = true;
+          const teamWinner = rs.buzzedTeam;
+          const pts = addPoints(teamWinner, curBasePts);
+          if (curBasePts >= 750) state.teams[teamWinner].fastAnswers += 1;
+          resetOtherStreaks(teamWinner);
+          Sound.correct();
+          rs.feedbackTitle = `✅ ${escHtml(state.teams[teamWinner].name)} acertou! (+${pts} pts)`;
+          Music.refreshVolume();
+          renderQuestion();
+        } else {
+          Sound.wrong();
+          if (rs.shieldTeam === rs.buzzedTeam) {
+            rs.shieldTeam = null;
+            rs.eliminated.push(choice);
+            rs.answerTime = 8;
+            spawnFloatingText('🛡️ ESCUDO PROTEGEU!', '#38bdf8');
+            renderQuestion();
+            return;
+          }
+          state.teams[rs.buzzedTeam].streak = 0;
+          rs.lockedTeams.push(rs.buzzedTeam);
+          rs.buzzedTeam = null;
+          rs.chosenWrong = choice;
+          Music.refreshVolume();
+          if (rs.lockedTeams.length >= state.teams.length) {
+            clearTimers();
+            rs.resolved = true;
+            rs.feedbackTitle = `❌ Ninguém acertou! A resposta era ${['A','B','C','D'][q.ans]}.`;
+          }
+          renderQuestion();
+        }
+      };
+    });
+
+    const rankBtn = stage.querySelector('#btn-go-ranking');
+    if (rankBtn) {
+      rankBtn.onclick = () => {
+        state.screen = 'ranking';
+        saveState();
+        render();
+      };
+    }
+
+    // Start/maintain loop WITHOUT wiping DOM on every tick
+    if (!rs.resolved && !activeTimer) {
+      activeTimer = setInterval(() => {
+        if (state.paused || rs.helpCountdown > 0 || rs.resolved) return;
+        let needFullRender = false;
+        if (rs.buzzedTeam !== null) {
+          rs.answerTime -= 0.25;
+          if (rs.answerTime <= 0) {
+            Sound.wrong();
+            rs.lockedTeams.push(rs.buzzedTeam);
+            state.teams[rs.buzzedTeam].streak = 0;
+            rs.buzzedTeam = null;
+            Music.refreshVolume();
+            needFullRender = true;
+            if (rs.lockedTeams.length >= state.teams.length) {
+              clearTimers();
+              rs.resolved = true;
+              rs.feedbackTitle = `⏱️ Tempo esgotado! Resposta: ${['A','B','C','D'][q.ans]}.`;
+            }
+          }
+        } else {
+          rs.timeLeft -= 0.25;
+          if (rs.timeLeft <= 5 && rs.timeLeft > 0 && Math.abs(rs.timeLeft % 1) < 0.26) Sound.tick(true);
+          if (rs.timeLeft <= 0) {
+            clearTimers();
+            rs.timeLeft = 0;
+            rs.resolved = true;
+            Sound.wrong();
+            rs.feedbackTitle = `⏱️ Tempo esgotado! Resposta: ${['A','B','C','D'][q.ans]}.`;
+            needFullRender = true;
+          }
+        }
+        if (needFullRender) renderQuestion();
+        else updateTimerUI();
+      }, 250);
+    }
+  }
+
+  /* =========================================================
+     12. BETWEEN-QUESTIONS SCOREBOARD SCREEN (ranking)
+     ========================================================= */
+  function renderRanking() {
+    clearTimers();
+    syncMusicMood();
+    renderTopbar();
+
+    const curR = state.activeRounds[state.roundIdx];
+    const isLastQInRound = !curR || state.qIndex + 1 >= curR.questions.length;
+    const isLastRound = state.roundIdx >= state.activeRounds.length - 1;
+
+    const sorted = state.teams
+      .map((t, origIdx) => ({ t, origIdx, delta: (state.lastQuestionDelta && state.lastQuestionDelta[origIdx]) || 0 }))
+      .sort((a, b) => b.t.score - a.t.score);
+
+    const maxScore = Math.max(100, ...sorted.map(x => x.t.score));
+    const leadDiff = sorted.length >= 2 ? sorted[0].t.score - sorted[1].t.score : 0;
+
+    let lumiMsg = 'Estão todos de parabéns! Vamos à próxima pergunta!';
+    if (sorted[0].t.score === 0) lumiMsg = 'O jogo ainda agora começou — todos podem pontuar!';
+    else if (leadDiff <= 300) lumiMsg = 'Que equilíbrio incrível! Está tudo muito renhido!';
+    else lumiMsg = `${sorted[0].t.name} vai na frente, mas ainda há muitos pontos em jogo!`;
+
+    const nextBtnLabel = isLastQInRound
+      ? (isLastRound ? '🏆 Ver Pódio Final ➡️' : `Concluir Ronda ${state.roundIdx + 1} ➡️`)
+      : 'Próxima Pergunta (À Mesa!) ➡️';
+
+    stage.innerHTML = `
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+          <div style="display:flex; align-items:center; gap:12px">
+            ${lumiMascotSvg('happy', 68)}
+            <div>
+              <h1 class="title-hero" style="text-align:left; font-size:clamp(1.5rem, 3.2vw, 2.2rem)">Classificação dos Grupos</h1>
+              <p class="subtitle" style="text-align:left; margin-top:2px">${escHtml(lumiMsg)}</p>
+            </div>
+          </div>
+          ${curR ? `<div class="round-pill">${roundBadgeSvg(curR.id)} ${escHtml(curR.shortTitle)} · ${state.qIndex + 1}/${curR.questions.length}</div>` : ''}
+        </div>
+
+        <div class="ranking-list">
+          ${sorted.map((item, rank) => {
+            const { t, delta } = item;
+            const pct = Math.max(4, Math.round((t.score / maxScore) * 100));
+            return `
+              <div class="ranking-row ${rank === 0 && t.score > 0 ? 'is-leader' : ''}"
+                   style="--team-color:${t.color}; --team-glow:${t.glow}; --stagger:${rank}">
+                <div class="rank-medal">${['🥇','🥈','🥉','🏅'][rank]}</div>
+                <div class="rank-info">
+                  <div class="rank-header">
+                    <span style="color:${t.color}; display:flex">${emblemSvg(t.emblem)}</span>
+                    <span class="rank-name" style="color:${t.color}">${escHtml(t.name)}</span>
+                    ${delta > 0 ? `<span class="rank-delta">+${delta} pts!</span>` : ''}
+                    ${t.streak >= 2 ? `<span class="t-streak" style="background:rgba(245,158,11,0.3); color:#fde073; padding:2px 8px; border-radius:999px; font-size:0.8rem; font-weight:800">🔥 ${t.streak} seguidas</span>` : ''}
+                  </div>
+                  <div class="rank-bar-wrap">
+                    <div class="rank-bar-fill" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                <div class="rank-right">
+                  <div class="rank-score">${t.score} <span style="font-size:0.85rem; color:var(--text-muted)">pts</span></div>
+                  <div class="rank-trunfos" title="Trunfos restantes">
+                    <span class="trunfo-dot ${t.trunfos.x2 ? '' : 'spent'}">⚡</span>
+                    <span class="trunfo-dot ${t.trunfos.fifty ? '' : 'spent'}">✂️</span>
+                    <span class="trunfo-dot ${t.trunfos.help ? '' : 'spent'}">🗣️</span>
+                    <span class="trunfo-dot ${t.trunfos.shield ? '' : 'spent'}">🛡️</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div style="display:flex; justify-content:center">
+          <button class="btn btn-gold" style="min-width:290px; font-size:1.15rem" id="btn-ranking-next">
+            ${nextBtnLabel}
+          </button>
+        </div>
+      </div>
+    `;
+
+    stage.querySelector('#btn-ranking-next').onclick = () => {
+      state.qIndex += 1;
+      state.roundState = {};
+      if (!curR || state.qIndex >= curR.questions.length) {
+        advanceRoundOrInterlude();
+      } else {
+        if (state.config.fairRotation) pickNextReps();
+        state.screen = 'mesa';
+        saveState();
+        render();
+      }
+    };
+  }
+
+  /* =========================================================
+     13. INTERLUDE & PODIUM
+     ========================================================= */
+  function advanceRoundOrInterlude() {
+    clearTimers();
+    if (state.roundIdx >= state.activeRounds.length - 1) {
+      state.screen = 'podium';
+      saveState();
+      render();
+      return;
+    }
+    state.screen = 'interlude';
+    state.roundState = { spun: false, event: null };
+    saveState();
+    render();
+  }
+
+  function renderInterlude() {
+    syncMusicMood();
+    renderTopbar();
+    const curR = state.activeRounds[state.roundIdx];
+    const nextR = state.activeRounds[state.roundIdx + 1];
+    if (!nextR) { state.screen = 'podium'; renderPodium(); return; }
+    const nextIsDouble = state.config.doubleFinalRound && (state.roundIdx + 1 === state.activeRounds.length - 1);
+    const rs = state.roundState;
+
+    stage.innerHTML = `
+      <div class="card" style="text-align:center">
+        <div class="round-pill" style="margin-bottom:10px">Intervalo entre Rondas Temáticas</div>
+        <div style="display:flex; align-items:center; justify-content:center; gap:12px">
+          ${lumiMascotSvg(rs.spun ? 'celebrate' : 'happy', 70)}
+          <h1 class="title-hero">Ronda ${state.roundIdx + 1} Concluída!</h1>
+        </div>
+        <p class="subtitle">
+          Terminou: <strong>${escHtml(curR ? curR.title : '')}</strong><br>
+          A seguir: ${roundBadgeSvg(nextR.id)} <strong>Ronda ${state.roundIdx + 2}: ${escHtml(nextR.title)}</strong>
+          ${nextIsDouble ? `<br><span class="double-badge" style="margin-top:8px">⚡ ATENÇÃO: RONDA FINAL A DOBRAR (2x PONTOS)!</span>` : ''}
+        </p>
+
+        ${!rs.spun ? `
+          <div style="margin:22px 0">
+            <button class="btn btn-gold" id="btn-spin-event">🎡 Rodar Evento Surpresa!</button>
+          </div>
+        ` : `
+          <div class="fact-box" style="margin:18px auto; max-width:520px; border-color:var(--gold)">
+            <div style="font-size:1.25rem; font-weight:900; color:var(--gold-bright)">✨ ${escHtml(rs.event.title)}</div>
+            <div style="margin-top:4px">${escHtml(rs.event.desc)}</div>
+          </div>
+        `}
+
+        <button class="btn btn-success" style="min-width:250px" id="btn-start-next-round">
+          Avançar para a Ronda ${state.roundIdx + 2} ➡️
+        </button>
+      </div>
+    `;
+
+    const spin = stage.querySelector('#btn-spin-event');
+    if (spin) {
+      spin.onclick = () => {
+        const ev = SURPRISE_EVENTS[Math.floor(Math.random() * SURPRISE_EVENTS.length)];
+        ev.fn(state);
+        rs.spun = true;
+        rs.event = ev;
+        Sound.fanfare();
+        burstFX('#fde073');
+        saveState();
+        renderInterlude();
+      };
+    }
+
+    stage.querySelector('#btn-start-next-round').onclick = () => {
+      state.roundIdx += 1;
+      state.qIndex = 0;
+      state.roundState = {};
+      state.lastQuestionDelta = state.teams.map(() => 0);
+      pickNextReps();
+      state.screen = 'mesa';
+      saveState();
+      render();
+    };
+  }
+
+  function renderPodium() {
+    clearTimers();
+    syncMusicMood();
+    renderTopbar();
+    Sound.fanfare();
+    startConfetti();
+
+    const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+    const fastest = [...state.teams].sort((a, b) => b.fastAnswers - a.fastAnswers)[0];
+    const streakKing = [...state.teams].sort((a, b) => b.bestStreak - a.bestStreak)[0];
+
+    stage.innerHTML = `
+      <div class="card" style="text-align:center">
+        <div style="display:flex; align-items:center; justify-content:center; gap:12px">
+          ${lumiMascotSvg('celebrate', 82)}
+          <h1 class="title-hero">🏆 PÓDIO FINAL</h1>
+        </div>
+        <p class="subtitle">Parabéns a todos os grupos pela alegria, amizade e fé!</p>
+
+        <div class="podium-row">
+          ${sorted.map((t, idx) => `
+            <div class="podium-col podium-${idx + 1}" style="--team-color:${t.color}; --stagger:${idx}">
+              <div style="font-size:2.1rem">${['🥇','🥈','🥉','🏅'][idx]}</div>
+              <div style="color:${t.color}; margin:6px 0">${emblemSvg(t.emblem)}</div>
+              <div style="font-weight:900; font-size:1.1rem">${escHtml(t.name)}</div>
+              <div style="font-size:1.5rem; font-weight:900; color:var(--gold-bright); margin-top:6px">${t.score} pts</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:18px">
+          ${fastest && fastest.fastAnswers > 0 ? `<span class="chip-toggle on">⚡ Mais Rápidos: ${escHtml(fastest.name)}</span>` : ''}
+          ${streakKing && streakKing.bestStreak >= 2 ? `<span class="chip-toggle on">🔥 Maior Sequência: ${escHtml(streakKing.name)} (${streakKing.bestStreak})</span>` : ''}
+        </div>
+
+        <button class="btn btn-gold" id="btn-play-again">🔄 Jogar Novamente</button>
+      </div>
+    `;
+
+    stage.querySelector('#btn-play-again').onclick = () => {
+      stopConfetti();
+      localStorage.removeItem(STORAGE_KEY);
+      state.screen = 'setup';
+      render();
+    };
+  }
+
+  /* =========================================================
+     14. CONFETTI & STAR BURST CANVAS FX
+     ========================================================= */
+  let confettiAnim = null;
+  let burstAnim = null;
+
+  function burstFX(accentColor = '#fde073') {
+    if (confettiAnim) return;
+    const canvas = document.getElementById('confetti-canvas');
+    canvas.classList.remove('hidden');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const ctx = canvas.getContext('2d');
+    const cx = canvas.width / 2;
+    const cy = canvas.height * 0.45;
+    const palette = [accentColor, '#fde073', '#38bdf8', '#34d399', '#f472b6', '#ffffff'];
+    const particles = Array.from({ length: 42 }, () => {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 4 + Math.random() * 9;
+      return {
+        x: cx,
+        y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 3,
+        size: 5 + Math.random() * 6,
+        c: palette[Math.floor(Math.random() * palette.length)],
+        life: 1
+      };
+    });
+    if (burstAnim) cancelAnimationFrame(burstAnim);
+    function step() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      particles.forEach(p => {
+        if (p.life <= 0) return;
+        alive = true;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.25;
+        p.life -= 0.022;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.c;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      if (alive) burstAnim = requestAnimationFrame(step);
+      else {
+        burstAnim = null;
+        if (!confettiAnim) canvas.classList.add('hidden');
+      }
+    }
+    step();
+  }
+
+  function startConfetti() {
+    if (burstAnim) { cancelAnimationFrame(burstAnim); burstAnim = null; }
+    const canvas = document.getElementById('confetti-canvas');
+    canvas.classList.remove('hidden');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const ctx = canvas.getContext('2d');
+    const pieces = Array.from({ length: 100 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      w: 8 + Math.random() * 6,
+      h: 12 + Math.random() * 8,
+      c: ['#fde073', '#38bdf8', '#34d399', '#f472b6', '#ffffff'][Math.floor(Math.random() * 5)],
+      vy: 2.2 + Math.random() * 3.5,
+      vx: (Math.random() - 0.5) * 2
+    }));
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.vy;
+        p.x += p.vx;
+        if (p.y > canvas.height) { p.y = -20; p.x = Math.random() * canvas.width; }
+        ctx.fillStyle = p.c;
+        ctx.fillRect(p.x, p.y, p.w, p.h);
+      });
+      confettiAnim = requestAnimationFrame(loop);
+    }
+    loop();
+  }
+  function stopConfetti() {
+    if (confettiAnim) { cancelAnimationFrame(confettiAnim); confettiAnim = null; }
+    if (burstAnim) { cancelAnimationFrame(burstAnim); burstAnim = null; }
+    document.getElementById('confetti-canvas').classList.add('hidden');
+  }
+
+  /* =========================================================
+     15. TOPBAR CONTROLS & MAIN ROUTER
+     ========================================================= */
+  document.getElementById('btn-music').onclick = () => {
+    Music.setEnabled(!Music.isEnabled());
+    renderTopbar();
+  };
+  document.getElementById('btn-pause').onclick = () => {
+    state.paused = !state.paused;
+    Music.refreshVolume();
+    renderTopbar();
+  };
+  document.getElementById('btn-mute').onclick = () => {
+    Sound.setMuted(!Sound.isMuted());
+    renderTopbar();
+  };
+  document.getElementById('btn-fs').onclick = toggleFullscreen;
+  document.getElementById('btn-editor').onclick = openQuestionEditor;
+
+  document.getElementById('btn-skip-round').onclick = () => {
+    if (state.screen === 'podium') return;
+    if (confirm('Avançar já para a próxima ronda?')) {
+      advanceRoundOrInterlude();
+    }
+  };
+
+  document.getElementById('btn-add-q').onclick = () => {
+    const curR = state.activeRounds[state.roundIdx];
+    if (!curR) return;
+    const used = new Set(curR.questions.map(x => x.q));
+    const extra = (curR.bonusPool || []).filter(x => !used.has(x.q)).slice(0, 2);
+    if (extra.length) {
+      curR.questions.push(...extra);
+      saveState();
+      alert(`Adicionadas +${extra.length} perguntas extra a "${curR.shortTitle}"!`);
+      if (state.screen === 'mesa' || state.screen === 'ranking') render();
+    } else {
+      alert('Já foram usadas todas as perguntas disponíveis nesta ronda.');
+    }
+  };
+
+  function render() {
+    if (state.screen === 'setup') renderSetup();
+    else if (state.screen === 'mesa') renderMesa();
+    else if (state.screen === 'ranking') renderRanking();
+    else if (state.screen === 'interlude') renderInterlude();
+    else if (state.screen === 'podium') renderPodium();
+    else renderQuestion();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
